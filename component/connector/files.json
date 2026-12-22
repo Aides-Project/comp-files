@@ -1,0 +1,338 @@
+{
+  "resources": [
+    {
+      "id": "source",
+      "type": "directory"
+    }
+  ],
+  "operations": [
+    {
+      "id": "files",
+      "name": "List selected files and output folder",
+      "aliases": [
+        "列举所选文件和输出目录"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "handle": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "size": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "mediaType": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "external",
+                    "managed",
+                    "staged"
+                  ]
+                }
+              },
+              "required": [
+                "handle",
+                "name",
+                "size",
+                "mediaType",
+                "kind"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 200
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "more": {
+            "type": "boolean"
+          },
+          "directory": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "items",
+          "offset",
+          "more"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "read"
+      ],
+      "resources": [
+        "source"
+      ],
+      "availability": [
+        "agent",
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "file",
+        "action": "list",
+        "version": 1
+      }
+    },
+    {
+      "id": "digest",
+      "name": "Read SHA-256 for a size match",
+      "aliases": [
+        "计算相同大小文件的摘要"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "handle": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "handle"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "handle": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "mediaType": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "external",
+              "managed",
+              "staged"
+            ]
+          },
+          "digest": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "handle",
+          "name",
+          "size",
+          "mediaType",
+          "kind",
+          "digest"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "read"
+      ],
+      "resources": [
+        "source"
+      ],
+      "availability": [
+        "agent",
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "file",
+        "action": "read",
+        "version": 1
+      }
+    },
+    {
+      "id": "compare",
+      "name": "Verify duplicate content byte by byte",
+      "aliases": [
+        "逐字节核实重复文件"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "handle": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "other": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "handle",
+          "other"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "equal": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "equal"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "read"
+      ],
+      "resources": [
+        "source"
+      ],
+      "availability": [
+        "agent",
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "file",
+        "action": "read",
+        "version": 1,
+        "profile": {
+          "id": "compare"
+        }
+      }
+    },
+    {
+      "id": "preview",
+      "name": "Preview a file or compare two texts",
+      "aliases": [
+        "预览文件或对比文本"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "handle": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          },
+          "compare": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "handle"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "mediaType": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "external",
+              "managed",
+              "staged"
+            ]
+          },
+          "preview": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "name",
+          "size",
+          "mediaType",
+          "kind",
+          "preview"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "read"
+      ],
+      "resources": [
+        "source"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "file",
+        "action": "preview",
+        "version": 1
+      }
+    }
+  ]
+}

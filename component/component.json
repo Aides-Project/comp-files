@@ -1,12 +1,38 @@
 {
   "schemaVersion": 1,
-  "id": "writing",
-  "name": "Writing",
+  "id": "files",
+  "name": "Files",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
-  "description": "Polish a paragraph while preserving its meaning.",
+  "minAidesVersion": "0.9.0",
+  "description": "Browse selected files and verify duplicate content on the workspace host.",
   "license": "MIT",
+  "keywords": [
+    "files",
+    "duplicates",
+    "SHA-256",
+    "文件",
+    "重复文件"
+  ],
+  "connectors": [
+    {
+      "id": "files",
+      "name": "Selected files",
+      "entry": "connector/files.json"
+    }
+  ],
   "skills": [
-    { "id": "example", "name": "Edit prose", "entry": "skills/example/SKILL.md" }
+    {
+      "id": "organize",
+      "name": "Check selected files",
+      "entry": "skills/organize/SKILL.md",
+      "requires": [
+        "connector:files"
+      ],
+      "aliases": [
+        "查找重复文件",
+        "筛选文件",
+        "列出文件"
+      ]
+    }
   ]
 }

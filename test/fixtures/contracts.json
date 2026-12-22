@@ -1,0 +1,186 @@
+[
+  {
+    "connector": "files",
+    "operation": "files",
+    "caller": "agent",
+    "input": {
+      "offset": 0,
+      "limit": 10
+    },
+    "output": {
+      "items": [
+        {
+          "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "name": "a.txt",
+          "size": 1,
+          "mediaType": "text/plain",
+          "kind": "external"
+        }
+      ],
+      "offset": 1,
+      "more": false,
+      "directory": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "files",
+    "operation": "files",
+    "caller": "view",
+    "input": {},
+    "output": {
+      "items": [
+        {
+          "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "name": "a.txt",
+          "size": 1,
+          "mediaType": "text/plain",
+          "kind": "external"
+        }
+      ],
+      "offset": 1,
+      "more": false
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "files",
+    "operation": "files",
+    "caller": "view",
+    "input": {
+      "limit": 201
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "files",
+    "operation": "files",
+    "caller": "view",
+    "input": {
+      "path": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "files",
+    "operation": "files",
+    "caller": "widget",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "files",
+    "operation": "digest",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "a.txt",
+      "size": 1,
+      "mediaType": "text/plain",
+      "kind": "external",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "files",
+    "operation": "digest",
+    "caller": "view",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "transfer": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "files",
+    "operation": "digest",
+    "caller": "script",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "files",
+    "operation": "digest",
+    "caller": "view",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "a.txt",
+      "size": 1,
+      "mediaType": "text/plain",
+      "kind": "external",
+      "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "contents": "x"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "files",
+    "operation": "compare",
+    "caller": "view",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "other": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "equal": false
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "files",
+    "operation": "compare",
+    "caller": "view",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "files",
+    "operation": "preview",
+    "caller": "view",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "page": 1
+    },
+    "output": {
+      "name": "a.txt",
+      "size": 1,
+      "mediaType": "text/plain",
+      "kind": "external",
+      "preview": {
+        "type": "text",
+        "text": "a"
+      }
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "files",
+    "operation": "preview",
+    "caller": "agent",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "files",
+    "operation": "preview",
+    "caller": "view",
+    "input": {
+      "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "page": 0
+    },
+    "expect": "deny"
+  }
+]
