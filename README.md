@@ -1,6 +1,6 @@
 # Files
 
-Compare, copy, move and rename selected files on the Aides workspace host. Requires Aides 0.9.0, host file v1 and a local model for Chat. In a selected Area, enable Selected files, choose a file or folder on the host and bind the Skill. Grant list for folder metadata and read separately for hashes, byte comparisons or previews. The selected file alone works without a directory grant. No transfer, command, network or background access is used.
+Compare, copy, move and rename selected files on the Aides workspace host. Requires Aides 0.8.0, host file v1 and a local model for Chat. In a selected Area, enable Selected files, choose a file or folder on the host and bind the Skill. Grant list for folder metadata and read separately for hashes, byte comparisons or previews. The selected file alone works without a directory grant. No transfer, command, network or background access is used.
 
 Try “Check the selected reports for duplicate content and show the evidence.” Equal sizes identify candidates. Matching SHA-256 values still need byte comparison. The host excludes symbolic links, hard links and subfolders. A missing entry is never evidence of uniqueness. Reopen a changed selection after a conflict, host restart or reconnection. Disable the Area or revoke the connection to stop access.
 
