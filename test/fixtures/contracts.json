@@ -182,5 +182,311 @@
       "page": 0
     },
     "expect": "deny"
+  },
+  {
+    "connector": "files",
+    "operation": "plan",
+    "caller": "agent",
+    "input": {
+      "action": "move",
+      "items": [
+        {
+          "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "directory": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "name": "1.txt"
+        },
+        {
+          "handle": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "directory": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "name": "2.txt"
+        }
+      ]
+    },
+    "output": {
+      "items": [
+        {
+          "index": 0,
+          "name": "1.txt",
+          "status": "ready"
+        },
+        {
+          "index": 1,
+          "name": "2.txt",
+          "status": "conflict"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "files",
+    "operation": "plan",
+    "caller": "view",
+    "input": {
+      "action": "create",
+      "items": [
+        {
+          "directory": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "name": "Reports",
+          "folder": true
+        }
+      ]
+    },
+    "output": {
+      "items": [
+        {
+          "index": 0,
+          "name": "Reports",
+          "status": "ready"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "files",
+    "operation": "plan",
+    "caller": "view",
+    "input": {
+      "action": "delete",
+      "items": [
+        {
+          "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "directory": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "name": "1.txt"
+        },
+        {
+          "handle": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "directory": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "name": "2.txt"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "files",
+    "operation": "copy",
+    "caller": "view",
+    "input": {
+      "items": [
+        {
+          "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "directory": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "name": "1.txt"
+        },
+        {
+          "handle": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "directory": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "name": "2.txt"
+        }
+      ]
+    },
+    "output": {
+      "receipt": "12345678-1234-4321-8888-123456789012",
+      "items": [
+        {
+          "index": 0,
+          "name": "1.txt",
+          "status": "ok",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "index": 1,
+          "name": "2.txt",
+          "status": "ok",
+          "digest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "files",
+    "operation": "folder",
+    "caller": "view",
+    "input": {
+      "items": [
+        {
+          "directory": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "name": "Reports",
+          "folder": true
+        }
+      ]
+    },
+    "output": {
+      "receipt": "12345678-1234-4321-8888-123456789012",
+      "items": [
+        {
+          "index": 0,
+          "name": "Reports",
+          "status": "ok"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "files",
+    "operation": "move",
+    "caller": "agent",
+    "input": {
+      "items": [
+        {
+          "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "directory": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "name": "1.txt"
+        },
+        {
+          "handle": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "directory": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "name": "2.txt"
+        }
+      ]
+    },
+    "output": {
+      "receipt": "12345678-1234-4321-8888-123456789012",
+      "items": [
+        {
+          "index": 0,
+          "name": "1.txt",
+          "status": "ok"
+        },
+        {
+          "index": 1,
+          "name": "2.txt",
+          "status": "ok"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "files",
+    "operation": "copy",
+    "caller": "view",
+    "input": {
+      "items": [
+        {
+          "directory": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "name": "Reports",
+          "folder": true
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "files",
+    "operation": "folder",
+    "caller": "view",
+    "input": {
+      "items": [
+        {
+          "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "directory": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "name": "1.txt"
+        },
+        {
+          "handle": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "directory": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "name": "2.txt"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "files",
+    "operation": "folder",
+    "caller": "view",
+    "input": {
+      "items": [
+        {
+          "directory": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "name": "Reports",
+          "folder": false
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "files",
+    "operation": "move",
+    "caller": "view",
+    "input": {
+      "items": [
+        {
+          "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "directory": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "name": "1.txt",
+          "overwrite": true
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "files",
+    "operation": "move",
+    "caller": "view",
+    "input": {
+      "items": []
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "files",
+    "operation": "move",
+    "caller": "automation",
+    "input": {
+      "items": [
+        {
+          "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "directory": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "name": "1.txt"
+        },
+        {
+          "handle": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "directory": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "name": "2.txt"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "files",
+    "operation": "receipt",
+    "caller": "view",
+    "input": {
+      "receipt": "12345678-1234-4321-8888-123456789012"
+    },
+    "output": {
+      "receipt": "12345678-1234-4321-8888-123456789012",
+      "items": [
+        {
+          "index": 0,
+          "name": "1.txt",
+          "status": "unknown"
+        },
+        {
+          "index": 1,
+          "name": "2.txt",
+          "status": "pending"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "files",
+    "operation": "receipt",
+    "caller": "view",
+    "input": {
+      "receipt": "bad"
+    },
+    "expect": "deny"
   }
 ]

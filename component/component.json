@@ -4,14 +4,20 @@
   "name": "Files",
   "version": "1.0.0",
   "minAidesVersion": "0.9.0",
-  "description": "Browse selected files and verify duplicate content on the workspace host.",
+  "description": "Compare files, preview conflicts and organize selected files on the workspace host.",
   "license": "MIT",
   "keywords": [
     "files",
     "duplicates",
     "SHA-256",
     "文件",
-    "重复文件"
+    "重复文件",
+    "batch rename",
+    "copy",
+    "move",
+    "批量改名",
+    "复制",
+    "移动"
   ],
   "connectors": [
     {
@@ -23,7 +29,7 @@
   "skills": [
     {
       "id": "organize",
-      "name": "Check selected files",
+      "name": "Organize selected files",
       "entry": "skills/organize/SKILL.md",
       "requires": [
         "connector:files"
@@ -31,7 +37,13 @@
       "aliases": [
         "查找重复文件",
         "筛选文件",
-        "列出文件"
+        "列出文件",
+        "批量重命名",
+        "预览冲突",
+        "创建文件夹",
+        "移动文件",
+        "复制文件",
+        "核对文件回执"
       ]
     }
   ]
