@@ -9,8 +9,6 @@
     "more":false
   },
   "pin": {
-    "items":[{"handle":"d","name":"Agenda.txt","size":793,"mediaType":"text/plain","kind":"external"}],
-    "offset":1,
-    "more":false
+    "items":[{"name":"Agenda.txt","size":793,"mediaType":"text/plain"}]
   }
 }

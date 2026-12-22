@@ -8,9 +8,7 @@
     {
       "id": "pin",
       "operation": "pinned",
-      "input": {
-        "limit": 1
-      }
+      "input": {}
     }
   ],
   "layout": [

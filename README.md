@@ -38,7 +38,7 @@ Only an ok row in the receipt confirms success. On interruption use the approval
 
 Open Files on the same connection as the Skill. The table can filter and sort the current 50 items. Change the offset and reload for additional pages. Select a file for a native preview. Use the duplicate controls to compare two distinct files, then choose the copy and move controls to preview one or two rows. Rule expansion for larger batches is available through local Chat. The approval shows the actual source and destination paths. Confirm them there. No file content loads automatically.
 
-Use a separate Pinned file metadata connection with **Choose file** and only List files. Bind the Pinned file widget to that connection. The widget displays the selected name, size and media type. Re-select a changed file and save the widget again. Do not select a folder for a pin. This host cannot distinguish a folder with exactly one visible file in its list response. A folder grant follows its current contents. Multi-file responses are rejected.
+Use a separate Pinned file metadata connection with **Choose file** and only List files. Bind the Pinned file widget to that connection. The widget displays the selected name, size and media type. Re-select a changed file and save the widget again. The host rejects folder grants even when only one file is visible. Rebind old folder pins to an individual file after upgrading. The widget receives no path, handle, digest or content.
 
 Run the native renderer offline with a synthetic fixture. For the widget use component/widgets/pinned.json. Check both en and zh-Hans with normal, empty, denied and error states.
 
