@@ -889,6 +889,453 @@
           "id": "receipt"
         }
       }
+    },
+    {
+      "id": "scope",
+      "name": "List skipped hard links in the selected folder",
+      "aliases": [
+        "查看所选目录内跳过的硬链接"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "host": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "output": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "more": {
+            "type": "boolean"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "hardLink"
+                  ]
+                }
+              },
+              "required": [
+                "name",
+                "status"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0,
+            "maxItems": 200
+          }
+        },
+        "required": [
+          "host",
+          "source",
+          "offset",
+          "more",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "read"
+      ],
+      "resources": [
+        "source"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "file",
+        "action": "read",
+        "version": 1,
+        "profile": {
+          "id": "scope"
+        }
+      }
+    },
+    {
+      "id": "location",
+      "name": "Check the workspace host and selected folders",
+      "aliases": [
+        "核对工作区主机和所选目录"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "summaryOnly": {
+            "type": "boolean",
+            "enum": [
+              true
+            ]
+          }
+        },
+        "required": [
+          "summaryOnly"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "host": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "output": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "offset": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "more": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "host",
+                "source",
+                "offset",
+                "more"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "read"
+      ],
+      "resources": [
+        "source"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "file",
+        "action": "read",
+        "version": 1,
+        "profile": {
+          "id": "scope"
+        }
+      }
+    },
+    {
+      "id": "rename",
+      "name": "Preview a rename rule and conflicts in selection order",
+      "aliases": [
+        "按选择顺序预览批量改名规则和冲突"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "handles": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 64,
+              "maxLength": 64
+            },
+            "minItems": 1,
+            "maxItems": 32
+          },
+          "directory": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "prefix": {
+            "type": "string",
+            "maxLength": 180
+          },
+          "suffix": {
+            "type": "string",
+            "maxLength": 180
+          },
+          "start": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9999
+          }
+        },
+        "required": [
+          "handles",
+          "directory",
+          "prefix",
+          "suffix",
+          "start"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "index": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 31
+                },
+                "name": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ready",
+                    "invalid",
+                    "denied",
+                    "conflict",
+                    "limit",
+                    "copyOnly"
+                  ]
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                }
+              },
+              "required": [
+                "index",
+                "name",
+                "status",
+                "source"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 32
+          },
+          "proposals": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "handle": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "directory": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                }
+              },
+              "required": [
+                "handle",
+                "directory",
+                "name"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "maxItems": 32
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "read"
+      ],
+      "resources": [
+        "source"
+      ],
+      "availability": [
+        "agent",
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "file",
+        "action": "read",
+        "version": 1,
+        "profile": {
+          "id": "rename"
+        }
+      }
+    },
+    {
+      "id": "duplicates",
+      "name": "Check duplicate files by size, SHA-256 and byte comparison",
+      "aliases": [
+        "按大小、摘要和逐字节比对检查重复文件"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "handles": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 64,
+              "maxLength": 64
+            },
+            "minItems": 2,
+            "maxItems": 32
+          }
+        },
+        "required": [
+          "handles"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "size": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "digest": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "group": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 16
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "uniqueSize",
+                    "verified",
+                    "different",
+                    "limit"
+                  ]
+                }
+              },
+              "required": [
+                "name",
+                "size",
+                "status"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 2,
+            "maxItems": 32
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "read"
+      ],
+      "resources": [
+        "source"
+      ],
+      "availability": [
+        "agent",
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "file",
+        "action": "read",
+        "version": 1,
+        "profile": {
+          "id": "duplicates"
+        }
+      }
     }
   ]
 }

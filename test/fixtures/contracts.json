@@ -652,5 +652,363 @@
       "directory": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
     },
     "expect": "deny"
+  },
+  {
+    "connector": "files",
+    "operation": "scope",
+    "caller": "view",
+    "input": {},
+    "output": {
+      "host": "Test",
+      "source": "Inbox",
+      "output": "Report",
+      "offset": 1,
+      "more": false,
+      "items": [
+        {
+          "name": "alias.txt",
+          "status": "hardLink"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "files",
+    "operation": "scope",
+    "caller": "view",
+    "input": {
+      "limit": 201
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "files",
+    "operation": "scope",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "files",
+    "operation": "scope",
+    "caller": "view",
+    "input": {},
+    "output": {
+      "host": "Test",
+      "source": "Inbox",
+      "output": "Report",
+      "offset": 1,
+      "more": false,
+      "items": [
+        {
+          "name": "link",
+          "status": "symlink"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "files",
+    "operation": "location",
+    "caller": "view",
+    "input": {
+      "summaryOnly": true
+    },
+    "output": {
+      "items": [
+        {
+          "host": "Test",
+          "source": "Inbox",
+          "output": "Report",
+          "offset": 1,
+          "more": false
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "files",
+    "operation": "location",
+    "caller": "view",
+    "input": {
+      "summaryOnly": true
+    },
+    "output": {
+      "items": [
+        {
+          "host": "Test",
+          "source": "Inbox",
+          "offset": 0,
+          "more": false
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "files",
+    "operation": "location",
+    "caller": "view",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "files",
+    "operation": "location",
+    "caller": "view",
+    "input": {
+      "summaryOnly": false
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "files",
+    "operation": "location",
+    "caller": "agent",
+    "input": {
+      "summaryOnly": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "files",
+    "operation": "rename",
+    "caller": "agent",
+    "input": {
+      "handles": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "directory": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "prefix": "Week-",
+      "suffix": "",
+      "start": 7
+    },
+    "output": {
+      "items": [
+        {
+          "index": 0,
+          "name": "Week-007.txt",
+          "source": "a.txt",
+          "status": "ready"
+        }
+      ],
+      "proposals": [
+        {
+          "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "directory": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "name": "Week-007.txt"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "files",
+    "operation": "rename",
+    "caller": "view",
+    "input": {
+      "handles": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "directory": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "prefix": "Week-",
+      "suffix": "",
+      "start": 7
+    },
+    "output": {
+      "items": [
+        {
+          "index": 0,
+          "name": "Week-007.txt",
+          "source": "a.txt",
+          "status": "conflict"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "files",
+    "operation": "rename",
+    "caller": "view",
+    "input": {
+      "handles": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "directory": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "prefix": "Week-",
+      "suffix": "",
+      "start": 10000
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "files",
+    "operation": "rename",
+    "caller": "view",
+    "input": {
+      "handles": [],
+      "directory": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "prefix": "Week-",
+      "suffix": "",
+      "start": 7
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "files",
+    "operation": "rename",
+    "caller": "view",
+    "input": {
+      "handles": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "directory": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "prefix": "Week-",
+      "suffix": "",
+      "start": 7,
+      "overwrite": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "files",
+    "operation": "rename",
+    "caller": "widget",
+    "input": {
+      "handles": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "directory": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "prefix": "Week-",
+      "suffix": "",
+      "start": 7
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "files",
+    "operation": "duplicates",
+    "caller": "agent",
+    "input": {
+      "handles": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      ]
+    },
+    "output": {
+      "items": [
+        {
+          "name": "a.txt",
+          "size": 5,
+          "status": "verified",
+          "digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "group": 1
+        },
+        {
+          "name": "b.txt",
+          "size": 5,
+          "status": "verified",
+          "digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "group": 1
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "files",
+    "operation": "duplicates",
+    "caller": "view",
+    "input": {
+      "handles": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      ]
+    },
+    "output": {
+      "items": [
+        {
+          "name": "a",
+          "size": 1,
+          "status": "uniqueSize"
+        },
+        {
+          "name": "b",
+          "size": 2,
+          "status": "uniqueSize"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "files",
+    "operation": "duplicates",
+    "caller": "view",
+    "input": {
+      "handles": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "files",
+    "operation": "duplicates",
+    "caller": "view",
+    "input": {
+      "handles": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      ],
+      "delete": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "files",
+    "operation": "duplicates",
+    "caller": "automation",
+    "input": {
+      "handles": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "files",
+    "operation": "duplicates",
+    "caller": "view",
+    "input": {
+      "handles": [
+        "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+      ]
+    },
+    "output": {
+      "items": [
+        {
+          "name": "a.txt",
+          "size": 5,
+          "status": "verified",
+          "digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "group": 1
+        },
+        {
+          "name": "a.txt",
+          "size": 5,
+          "status": "verified",
+          "digest": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "group": 0
+        }
+      ]
+    },
+    "expect": "deny"
   }
 ]

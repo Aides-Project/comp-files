@@ -12,7 +12,7 @@ test('Content is manual, scoped and never transferred',()=>{
     assert.equal(op.execution.adapter,'host')
     assert.ok(!Object.hasOwn(op.input.properties,'transfer'))
     assert.equal(op.input.additionalProperties,false)
-    assert.deepEqual(op.availability,op.id==='preview'?['view']:['agent','view'])
+    assert.deepEqual(op.availability,['preview','scope','location'].includes(op.id)?['view']:['agent','view'])
   }
   const profile=id=>c.operations.find(o=>o.id===id).execution.profile?.id
   assert.equal(profile('compare'),'compare')
