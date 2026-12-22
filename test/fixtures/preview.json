@@ -1,0 +1,16 @@
+{
+  "files": {
+    "items": [
+      {"handle":"a","name":"Agenda.txt","size":793,"mediaType":"text/plain","kind":"external"},
+      {"handle":"b","name":"Minutes.txt","size":793,"mediaType":"text/plain","kind":"external"},
+      {"handle":"c","name":"Budget.csv","size":2481,"mediaType":"text/csv","kind":"external"}
+    ],
+    "offset":3,
+    "more":false
+  },
+  "pin": {
+    "items":[{"handle":"d","name":"Agenda.txt","size":793,"mediaType":"text/plain","kind":"external"}],
+    "offset":1,
+    "more":false
+  }
+}

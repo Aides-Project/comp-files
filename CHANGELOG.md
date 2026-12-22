@@ -4,3 +4,4 @@
 
 - Add scoped listing, native preview, SHA-256 and byte verification.
 - Preview conflicts, propose bounded batches and reconcile interrupted changes.
+- Add English and Simplified Chinese review forms, recovery lookup and an independently bound pinned-file widget.

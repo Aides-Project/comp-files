@@ -488,5 +488,161 @@
       "receipt": "bad"
     },
     "expect": "deny"
+  },
+  {
+    "connector": "pins",
+    "operation": "pinned",
+    "caller": "widget",
+    "input": {
+      "limit": 1
+    },
+    "output": {
+      "items": [
+        {
+          "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "name": "a.txt",
+          "size": 1,
+          "mediaType": "text/plain",
+          "kind": "external"
+        }
+      ],
+      "offset": 1,
+      "more": false
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "pins",
+    "operation": "pinned",
+    "caller": "view",
+    "input": {
+      "limit": 1
+    },
+    "output": {
+      "items": [
+        {
+          "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "name": "a.txt",
+          "size": 1,
+          "mediaType": "text/plain",
+          "kind": "external"
+        }
+      ],
+      "offset": 1,
+      "more": false
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pins",
+    "operation": "pinned",
+    "caller": "agent",
+    "input": {
+      "limit": 1
+    },
+    "output": {
+      "items": [
+        {
+          "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "name": "a.txt",
+          "size": 1,
+          "mediaType": "text/plain",
+          "kind": "external"
+        }
+      ],
+      "offset": 1,
+      "more": false
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pins",
+    "operation": "pinned",
+    "caller": "automation",
+    "input": {
+      "limit": 1
+    },
+    "output": {
+      "items": [
+        {
+          "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "name": "a.txt",
+          "size": 1,
+          "mediaType": "text/plain",
+          "kind": "external"
+        }
+      ],
+      "offset": 1,
+      "more": false
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pins",
+    "operation": "pinned",
+    "caller": "widget",
+    "input": {
+      "limit": 1
+    },
+    "output": {
+      "items": [
+        {
+          "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "name": "a.txt",
+          "size": 1,
+          "mediaType": "text/plain",
+          "kind": "external"
+        }
+      ],
+      "offset": 1,
+      "more": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pins",
+    "operation": "pinned",
+    "caller": "widget",
+    "input": {
+      "limit": 1
+    },
+    "output": {
+      "items": [
+        {
+          "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "name": "a.txt",
+          "size": 1,
+          "mediaType": "text/plain",
+          "kind": "external"
+        }
+      ],
+      "offset": 1,
+      "more": false,
+      "directory": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "pins",
+    "operation": "pinned",
+    "caller": "widget",
+    "input": {
+      "limit": 1
+    },
+    "output": {
+      "items": [
+        {
+          "handle": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "name": "a.txt",
+          "size": 1,
+          "mediaType": "text/plain",
+          "kind": "external",
+          "digest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        }
+      ],
+      "offset": 1,
+      "more": false
+    },
+    "expect": "deny"
   }
 ]

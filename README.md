@@ -33,3 +33,15 @@ Choose an output folder separately to create folders or copies. A move requires 
 Try “Prefix my selected text files with Week-, number them from 007 and show conflicts before renaming.” The local Agent expands the rule into explicit pairs. Check the per-item preview and approve only the ready subset after verifying the host and both paths. A batch accepts 1–32 rows and up to 256 MiB of copied data. Case-insensitive collisions and swaps block moves. Across volumes, create a separate copy and retain the source.
 
 Only an ok row in the receipt confirms success. On interruption use the approval UUID in the same device, entry and binding to check the receipt. Check both folders independently before proposing anything new. Never retry the whole batch automatically. Removing the component leaves approved changes in place. Preserve source backups separately.
+
+## Native View and Widget
+
+Open Files on the same connection as the Skill. The table can filter and sort the current 50 items. Change the offset and reload for additional pages. Select a file for a native preview. Use the duplicate controls to compare two distinct files, then choose the copy and move controls to preview one or two rows. Rule expansion for larger batches is available through local Chat. The approval shows the actual source and destination paths. Confirm them there. No file content loads automatically.
+
+Use a separate Pinned file metadata connection with **Choose file** and only List files. Bind the Pinned file widget to that connection. The widget displays the selected name, size and media type. Re-select a changed file and save the widget again. Do not select a folder for a pin. This host cannot distinguish a folder with exactly one visible file in its list response. A folder grant follows its current contents. Multi-file responses are rejected.
+
+Run the native renderer offline with a synthetic fixture. For the widget use component/widgets/pinned.json. Check both en and zh-Hans with normal, empty, denied and error states.
+
+~~~sh
+"$AIDES_DESKTOP" --component-preview "$PWD/component/views/organizer.json" --fixture "$PWD/test/fixtures/preview.json" --state normal --component-language en
+~~~

@@ -1,0 +1,38 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:widget.pinned.name",
+  "accessibility": "@l10n:widget.access",
+  "emptyState": "@l10n:widget.empty",
+  "errorState": "@l10n:widget.error",
+  "dataSources": [
+    {
+      "id": "pin",
+      "operation": "pinned",
+      "input": {
+        "limit": 1
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "list",
+      "source": "pin",
+      "fields": [
+        "name",
+        "size",
+        "mediaType"
+      ],
+      "columns": {
+        "name": {
+          "label": "@l10n:column.name"
+        },
+        "size": {
+          "label": "@l10n:column.size"
+        },
+        "mediaType": {
+          "label": "@l10n:column.mediaType"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,850 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:component.name",
+  "accessibility": "@l10n:files.access",
+  "emptyState": "@l10n:files.empty",
+  "errorState": "@l10n:files.error",
+  "state": {
+    "offset": 0,
+    "page": 1,
+    "first": "",
+    "second": "",
+    "compareopen": false,
+    "writeopen": false,
+    "pairopen": false,
+    "recoveropen": false
+  },
+  "dataSources": [
+    {
+      "id": "files",
+      "operation": "files",
+      "name": "@l10n:source.files",
+      "input": {
+        "limit": 50,
+        "offset": "$state.offset"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "preview",
+      "operation": "preview",
+      "input": {
+        "handle": "$state.first",
+        "page": "$state.page"
+      },
+      "name": "@l10n:action.preview"
+    },
+    {
+      "id": "digest",
+      "operation": "digest",
+      "input": {
+        "handle": "$state.first"
+      },
+      "name": "@l10n:action.digest"
+    },
+    {
+      "id": "otherdigest",
+      "operation": "digest",
+      "input": {
+        "handle": "$state.other"
+      },
+      "name": "@l10n:action.otherdigest"
+    },
+    {
+      "id": "equal",
+      "operation": "compare",
+      "input": {
+        "handle": "$state.first",
+        "other": "$state.other"
+      },
+      "name": "@l10n:action.equal"
+    },
+    {
+      "id": "diff",
+      "operation": "preview",
+      "input": {
+        "handle": "$state.first",
+        "compare": "$state.other"
+      },
+      "name": "@l10n:action.diff"
+    },
+    {
+      "id": "checkcopy",
+      "operation": "plan",
+      "input": {
+        "action": "create",
+        "items": [
+          {
+            "handle": "$state.first",
+            "directory": "$data.files.directory",
+            "name": "$state.newname"
+          }
+        ]
+      },
+      "name": "@l10n:action.checkcopy"
+    },
+    {
+      "id": "copy",
+      "operation": "copy",
+      "input": {
+        "items": [
+          {
+            "handle": "$state.first",
+            "directory": "$data.files.directory",
+            "name": "$state.newname"
+          }
+        ]
+      },
+      "name": "@l10n:action.copy"
+    },
+    {
+      "id": "checkmove",
+      "operation": "plan",
+      "input": {
+        "action": "move",
+        "items": [
+          {
+            "handle": "$state.first",
+            "directory": "$data.files.directory",
+            "name": "$state.newname"
+          }
+        ]
+      },
+      "name": "@l10n:action.checkmove"
+    },
+    {
+      "id": "move",
+      "operation": "move",
+      "input": {
+        "items": [
+          {
+            "handle": "$state.first",
+            "directory": "$data.files.directory",
+            "name": "$state.newname"
+          }
+        ]
+      },
+      "name": "@l10n:action.move"
+    },
+    {
+      "id": "checkcopies",
+      "operation": "plan",
+      "input": {
+        "action": "create",
+        "items": [
+          {
+            "handle": "$state.first",
+            "directory": "$data.files.directory",
+            "name": "$state.newname"
+          },
+          {
+            "handle": "$state.second",
+            "directory": "$data.files.directory",
+            "name": "$state.othername"
+          }
+        ]
+      },
+      "name": "@l10n:action.checkcopies"
+    },
+    {
+      "id": "copies",
+      "operation": "copy",
+      "input": {
+        "items": [
+          {
+            "handle": "$state.first",
+            "directory": "$data.files.directory",
+            "name": "$state.newname"
+          },
+          {
+            "handle": "$state.second",
+            "directory": "$data.files.directory",
+            "name": "$state.othername"
+          }
+        ]
+      },
+      "name": "@l10n:action.copies"
+    },
+    {
+      "id": "checkmoves",
+      "operation": "plan",
+      "input": {
+        "action": "move",
+        "items": [
+          {
+            "handle": "$state.first",
+            "directory": "$data.files.directory",
+            "name": "$state.newname"
+          },
+          {
+            "handle": "$state.second",
+            "directory": "$data.files.directory",
+            "name": "$state.othername"
+          }
+        ]
+      },
+      "name": "@l10n:action.checkmoves"
+    },
+    {
+      "id": "moves",
+      "operation": "move",
+      "input": {
+        "items": [
+          {
+            "handle": "$state.first",
+            "directory": "$data.files.directory",
+            "name": "$state.newname"
+          },
+          {
+            "handle": "$state.second",
+            "directory": "$data.files.directory",
+            "name": "$state.othername"
+          }
+        ]
+      },
+      "name": "@l10n:action.moves"
+    },
+    {
+      "id": "checkfolder",
+      "operation": "plan",
+      "input": {
+        "action": "create",
+        "items": [
+          {
+            "name": "$state.foldername",
+            "directory": "$data.files.directory",
+            "folder": true
+          }
+        ]
+      },
+      "name": "@l10n:action.checkfolder"
+    },
+    {
+      "id": "folder",
+      "operation": "folder",
+      "input": {
+        "items": [
+          {
+            "name": "$state.foldername",
+            "directory": "$data.files.directory",
+            "folder": true
+          }
+        ]
+      },
+      "name": "@l10n:action.folder"
+    },
+    {
+      "id": "receipt",
+      "operation": "receipt",
+      "input": {
+        "receipt": "$state.receipt"
+      },
+      "name": "@l10n:action.receipt"
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:files.host"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:note.access"
+    },
+    {
+      "type": "number",
+      "id": "offset",
+      "title": "@l10n:field.offset",
+      "required": true,
+      "integer": true
+    },
+    {
+      "type": "table",
+      "source": "files",
+      "fields": [
+        "name",
+        "size",
+        "mediaType"
+      ],
+      "columns": {
+        "name": {
+          "label": "@l10n:column.name"
+        },
+        "size": {
+          "label": "@l10n:column.size"
+        },
+        "mediaType": {
+          "label": "@l10n:column.mediaType"
+        }
+      }
+    },
+    {
+      "type": "picker",
+      "id": "first",
+      "title": "@l10n:field.first",
+      "required": true,
+      "source": "files",
+      "fields": [
+        "handle",
+        "name"
+      ]
+    },
+    {
+      "type": "number",
+      "id": "page",
+      "title": "@l10n:field.page",
+      "required": true,
+      "integer": true
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "button",
+          "action": "preview",
+          "title": "@l10n:action.preview"
+        },
+        {
+          "type": "button",
+          "action": "digest",
+          "title": "@l10n:action.digest"
+        }
+      ]
+    },
+    {
+      "type": "result",
+      "action": "preview",
+      "fields": [
+        "name",
+        "size"
+      ],
+      "columns": {
+        "name": {
+          "label": "@l10n:column.name"
+        },
+        "size": {
+          "label": "@l10n:column.size"
+        }
+      }
+    },
+    {
+      "type": "result",
+      "action": "digest",
+      "fields": [
+        "name",
+        "size",
+        "digest"
+      ],
+      "columns": {
+        "name": {
+          "label": "@l10n:column.name"
+        },
+        "size": {
+          "label": "@l10n:column.size"
+        },
+        "digest": {
+          "label": "@l10n:column.digest"
+        }
+      }
+    },
+    {
+      "type": "toggle",
+      "id": "compareopen",
+      "title": "@l10n:field.compareopen"
+    },
+    {
+      "type": "group",
+      "visibleWhen": "compareopen",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:note.verify"
+        },
+        {
+          "type": "picker",
+          "id": "other",
+          "title": "@l10n:field.other",
+          "required": true,
+          "source": "files",
+          "fields": [
+            "handle",
+            "name"
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "button",
+              "action": "otherdigest",
+              "title": "@l10n:action.otherdigest"
+            },
+            {
+              "type": "button",
+              "action": "equal",
+              "title": "@l10n:action.equal"
+            },
+            {
+              "type": "button",
+              "action": "diff",
+              "title": "@l10n:action.diff"
+            }
+          ]
+        },
+        {
+          "type": "result",
+          "action": "otherdigest",
+          "fields": [
+            "name",
+            "size",
+            "digest"
+          ],
+          "columns": {
+            "name": {
+              "label": "@l10n:column.name"
+            },
+            "size": {
+              "label": "@l10n:column.size"
+            },
+            "digest": {
+              "label": "@l10n:column.digest"
+            }
+          }
+        },
+        {
+          "type": "result",
+          "action": "equal",
+          "fields": [
+            "equal"
+          ],
+          "columns": {
+            "equal": {
+              "label": "@l10n:column.equal"
+            }
+          }
+        },
+        {
+          "type": "result",
+          "action": "diff",
+          "fields": [
+            "name"
+          ],
+          "columns": {
+            "name": {
+              "label": "@l10n:column.name"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "toggle",
+      "id": "writeopen",
+      "title": "@l10n:field.writeopen"
+    },
+    {
+      "type": "group",
+      "visibleWhen": "writeopen",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:note.review"
+        },
+        {
+          "type": "text",
+          "text": "@l10n:note.conflict"
+        },
+        {
+          "type": "input",
+          "id": "newname",
+          "title": "@l10n:field.newname",
+          "required": true
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "button",
+              "action": "checkcopy",
+              "title": "@l10n:action.checkcopy"
+            },
+            {
+              "type": "button",
+              "action": "copy",
+              "title": "@l10n:action.copy"
+            }
+          ]
+        },
+        {
+          "type": "result",
+          "action": "checkcopy",
+          "fields": [
+            "index",
+            "name",
+            "status"
+          ],
+          "columns": {
+            "index": {
+              "label": "@l10n:column.index"
+            },
+            "name": {
+              "label": "@l10n:column.name"
+            },
+            "status": {
+              "label": "@l10n:column.status"
+            }
+          }
+        },
+        {
+          "type": "result",
+          "action": "copy",
+          "fields": [
+            "index",
+            "name",
+            "status",
+            "digest"
+          ],
+          "columns": {
+            "index": {
+              "label": "@l10n:column.index"
+            },
+            "name": {
+              "label": "@l10n:column.name"
+            },
+            "status": {
+              "label": "@l10n:column.status"
+            },
+            "digest": {
+              "label": "@l10n:column.digest"
+            }
+          }
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "button",
+              "action": "checkmove",
+              "title": "@l10n:action.checkmove"
+            },
+            {
+              "type": "button",
+              "action": "move",
+              "title": "@l10n:action.move"
+            }
+          ]
+        },
+        {
+          "type": "result",
+          "action": "checkmove",
+          "fields": [
+            "index",
+            "name",
+            "status"
+          ],
+          "columns": {
+            "index": {
+              "label": "@l10n:column.index"
+            },
+            "name": {
+              "label": "@l10n:column.name"
+            },
+            "status": {
+              "label": "@l10n:column.status"
+            }
+          }
+        },
+        {
+          "type": "result",
+          "action": "move",
+          "fields": [
+            "index",
+            "name",
+            "status",
+            "digest"
+          ],
+          "columns": {
+            "index": {
+              "label": "@l10n:column.index"
+            },
+            "name": {
+              "label": "@l10n:column.name"
+            },
+            "status": {
+              "label": "@l10n:column.status"
+            },
+            "digest": {
+              "label": "@l10n:column.digest"
+            }
+          }
+        },
+        {
+          "type": "toggle",
+          "id": "pairopen",
+          "title": "@l10n:field.pairopen"
+        },
+        {
+          "type": "group",
+          "visibleWhen": "pairopen",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:note.batch"
+            },
+            {
+              "type": "picker",
+              "id": "second",
+              "title": "@l10n:field.second",
+              "required": true,
+              "source": "files",
+              "fields": [
+                "handle",
+                "name"
+              ]
+            },
+            {
+              "type": "input",
+              "id": "othername",
+              "title": "@l10n:field.othername",
+              "required": true
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "button",
+                  "action": "checkcopies",
+                  "title": "@l10n:action.checkcopies"
+                },
+                {
+                  "type": "button",
+                  "action": "copies",
+                  "title": "@l10n:action.copies"
+                }
+              ]
+            },
+            {
+              "type": "result",
+              "action": "checkcopies",
+              "fields": [
+                "index",
+                "name",
+                "status"
+              ],
+              "columns": {
+                "index": {
+                  "label": "@l10n:column.index"
+                },
+                "name": {
+                  "label": "@l10n:column.name"
+                },
+                "status": {
+                  "label": "@l10n:column.status"
+                }
+              }
+            },
+            {
+              "type": "result",
+              "action": "copies",
+              "fields": [
+                "index",
+                "name",
+                "status",
+                "digest"
+              ],
+              "columns": {
+                "index": {
+                  "label": "@l10n:column.index"
+                },
+                "name": {
+                  "label": "@l10n:column.name"
+                },
+                "status": {
+                  "label": "@l10n:column.status"
+                },
+                "digest": {
+                  "label": "@l10n:column.digest"
+                }
+              }
+            },
+            {
+              "type": "row",
+              "children": [
+                {
+                  "type": "button",
+                  "action": "checkmoves",
+                  "title": "@l10n:action.checkmoves"
+                },
+                {
+                  "type": "button",
+                  "action": "moves",
+                  "title": "@l10n:action.moves"
+                }
+              ]
+            },
+            {
+              "type": "result",
+              "action": "checkmoves",
+              "fields": [
+                "index",
+                "name",
+                "status"
+              ],
+              "columns": {
+                "index": {
+                  "label": "@l10n:column.index"
+                },
+                "name": {
+                  "label": "@l10n:column.name"
+                },
+                "status": {
+                  "label": "@l10n:column.status"
+                }
+              }
+            },
+            {
+              "type": "result",
+              "action": "moves",
+              "fields": [
+                "index",
+                "name",
+                "status",
+                "digest"
+              ],
+              "columns": {
+                "index": {
+                  "label": "@l10n:column.index"
+                },
+                "name": {
+                  "label": "@l10n:column.name"
+                },
+                "status": {
+                  "label": "@l10n:column.status"
+                },
+                "digest": {
+                  "label": "@l10n:column.digest"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "input",
+          "id": "foldername",
+          "title": "@l10n:field.foldername",
+          "required": true
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "button",
+              "action": "checkfolder",
+              "title": "@l10n:action.checkfolder"
+            },
+            {
+              "type": "button",
+              "action": "folder",
+              "title": "@l10n:action.folder"
+            }
+          ]
+        },
+        {
+          "type": "result",
+          "action": "checkfolder",
+          "fields": [
+            "index",
+            "name",
+            "status"
+          ],
+          "columns": {
+            "index": {
+              "label": "@l10n:column.index"
+            },
+            "name": {
+              "label": "@l10n:column.name"
+            },
+            "status": {
+              "label": "@l10n:column.status"
+            }
+          }
+        },
+        {
+          "type": "result",
+          "action": "folder",
+          "fields": [
+            "index",
+            "name",
+            "status",
+            "digest"
+          ],
+          "columns": {
+            "index": {
+              "label": "@l10n:column.index"
+            },
+            "name": {
+              "label": "@l10n:column.name"
+            },
+            "status": {
+              "label": "@l10n:column.status"
+            },
+            "digest": {
+              "label": "@l10n:column.digest"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "toggle",
+      "id": "recoveropen",
+      "title": "@l10n:field.recoveropen"
+    },
+    {
+      "type": "group",
+      "visibleWhen": "recoveropen",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:note.receipt"
+        },
+        {
+          "type": "input",
+          "id": "receipt",
+          "title": "@l10n:field.receipt",
+          "required": true
+        },
+        {
+          "type": "button",
+          "action": "receipt",
+          "title": "@l10n:action.receipt"
+        },
+        {
+          "type": "result",
+          "action": "receipt",
+          "fields": [
+            "index",
+            "name",
+            "status",
+            "digest"
+          ],
+          "columns": {
+            "index": {
+              "label": "@l10n:column.index"
+            },
+            "name": {
+              "label": "@l10n:column.name"
+            },
+            "status": {
+              "label": "@l10n:column.status"
+            },
+            "digest": {
+              "label": "@l10n:column.digest"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -24,6 +24,11 @@
       "id": "files",
       "name": "Selected files",
       "entry": "connector/files.json"
+    },
+    {
+      "id": "pins",
+      "name": "Pinned file metadata",
+      "entry": "connector/pins.json"
     }
   ],
   "skills": [
@@ -44,6 +49,26 @@
         "移动文件",
         "复制文件",
         "核对文件回执"
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "organizer",
+      "name": "Files",
+      "entry": "views/organizer.json",
+      "requires": [
+        "connector:files"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "pinned",
+      "name": "Pinned file",
+      "entry": "widgets/pinned.json",
+      "requires": [
+        "connector:pins"
       ]
     }
   ]
