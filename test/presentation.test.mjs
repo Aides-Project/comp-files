@@ -38,6 +38,12 @@ test('Each write has an identical bounded plan, relative targets and a per-row r
   for(const a of page.actions){
     assert(layout.some(n=>n.type==='button'&&n.action===a.id))
     if(!['copy','move','folder'].includes(a.operation))continue
+    if(a.id==='applyrule'){
+      assert.equal(a.operation,'move')
+      assert.deepEqual(a.input,{items:'$result.proposals'})
+      assert.deepEqual(layout.find(n=>n.type==='result'&&n.action===a.id).fields,['index','name','status','digest'])
+      continue
+    }
     const plan=page.actions.find(p=>p.id==='check'+a.id)
     assert.equal(plan.operation,'plan')
     assert.equal(plan.input.action,a.operation==='move'?'move':'create')
@@ -67,4 +73,25 @@ test('A partial third locale packages with English fallback coverage',{skip:!pro
   const pkg=run('package','component','dist')
   const zip=join('dist',pkg.filename)
   assert.equal(run('verify',zip,zip+'.sha256').sha256,pkg.sha256)
+})
+test('Explicit scope, duplicate and rename actions keep handles out of rendered results',()=>{
+  const nodes=items=>items.flatMap(n=>[n,...nodes(n.children??[])])
+  const controls=nodes(page.layout)
+  const input=id=>page.actions.find(a=>a.id===id).input
+  const fields=id=>controls.find(n=>n.type==='result'&&n.action===id).fields
+  assert.deepEqual(input('location'),{...input('scope'),summaryOnly:true})
+  assert.deepEqual(fields('location'),['host','source','output','offset','more'])
+  assert.deepEqual(fields('scope'),['name','status'])
+  assert.deepEqual(page.state.selected,[])
+  const selector=controls.find(n=>n.id==='selected')
+  assert.equal(selector.type,'multiselect')
+  assert.equal(selector.source,'files')
+  assert.equal(selector.required,true)
+  assert.deepEqual(selector.fields,['handle','name'])
+  assert.deepEqual(input('duplicates'),{handles:'$state.selected'})
+  assert.deepEqual(fields('duplicates'),['name','size','status','group','digest'])
+  assert.deepEqual(input('rename'),{handles:'$state.selected',directory:'$data.files.directory',
+    prefix:'$state.prefix',suffix:'$state.suffix',start:'$state.start'})
+  assert.deepEqual(fields('rename'),['index','source','name','status'])
+  assert.deepEqual(page.actions.filter(a=>JSON.stringify(a.input).includes('$result.')).map(a=>a.id),['applyrule'])
 })

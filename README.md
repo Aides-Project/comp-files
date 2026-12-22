@@ -36,7 +36,9 @@ Only an ok row in the receipt confirms success. On interruption use the approval
 
 ## Native View and Widget
 
-Open Files on the same connection as the Skill. The table can filter and sort the current 50 items. Change the offset and reload for additional pages. Select a file for a native preview. Use the duplicate controls to compare two distinct files, then choose the copy and move controls to preview one or two rows. Rule expansion for larger batches is available through local Chat. The approval shows the actual source and destination paths. Confirm them there. No file content loads automatically.
+Open Files on the same connection as the Skill. The table can filter and sort the current 50 items. Change the offset and reload for additional pages. Select a file for a native preview. With a folder grant, check the host and both folder names manually. If needed, inspect excluded hard links in separate 50-name pages. Use the next offset from the folder check while more links remain. These diagnostics require list permission on a folder.
+
+Open **Check duplicates or rename a batch** and select up to 32 files in order. Check at least two for duplicates or preview a rename with a prefix, suffix and starting number. Renaming requires move and output creation rights. Use at most 180 UTF-8 bytes for both affixes together. After a conflict, edit the rule or selection and preview again. Another action or a form change clears the preview. Review the exact proposals and approve them only if correct. Use the single-file and paired controls for individual names or copies. The approval shows the actual source and destination paths. Confirm them there. No file content loads automatically.
 
 Use a separate Pinned file metadata connection with **Choose file** and only List files. Bind the Pinned file widget to that connection. The widget displays the selected name, size and media type. Re-select a changed file and save the widget again. The host rejects folder grants even when only one file is visible. Rebind old folder pins to an individual file after upgrading. The widget receives no path, handle, digest or content.
 

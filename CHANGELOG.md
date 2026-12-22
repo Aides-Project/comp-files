@@ -4,6 +4,7 @@
 
 - Bind the widget to a single host-selected file. Re-select a file for older folder pins.
 - Add manual folder diagnostics, byte-verified groups and rename previews for up to 32 selected files.
+- Add English and Simplified Chinese batch controls. Pass only the latest conflict-free preview to the move approval.
 
 ## 1.0.0 (unreleased)
 

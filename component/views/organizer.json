@@ -12,7 +12,14 @@
     "compareopen": false,
     "writeopen": false,
     "pairopen": false,
-    "recoveropen": false
+    "recoveropen": false,
+    "linkoffset": 0,
+    "linksopen": false,
+    "batchopen": false,
+    "selected": [],
+    "prefix": "",
+    "suffix": "",
+    "start": 0
   },
   "dataSources": [
     {
@@ -241,6 +248,53 @@
         "receipt": "$state.receipt"
       },
       "name": "@l10n:action.receipt"
+    },
+    {
+      "id": "location",
+      "operation": "location",
+      "input": {
+        "offset": "$state.linkoffset",
+        "limit": 50,
+        "summaryOnly": true
+      },
+      "name": "@l10n:action.location"
+    },
+    {
+      "id": "scope",
+      "operation": "scope",
+      "input": {
+        "offset": "$state.linkoffset",
+        "limit": 50
+      },
+      "name": "@l10n:action.scope"
+    },
+    {
+      "id": "duplicates",
+      "operation": "duplicates",
+      "input": {
+        "handles": "$state.selected"
+      },
+      "name": "@l10n:action.duplicates"
+    },
+    {
+      "id": "rename",
+      "operation": "rename",
+      "input": {
+        "handles": "$state.selected",
+        "directory": "$data.files.directory",
+        "prefix": "$state.prefix",
+        "suffix": "$state.suffix",
+        "start": "$state.start"
+      },
+      "name": "@l10n:action.rename"
+    },
+    {
+      "id": "applyrule",
+      "operation": "move",
+      "input": {
+        "items": "$result.proposals"
+      },
+      "name": "@l10n:action.applyrule"
     }
   ],
   "layout": [
@@ -251,6 +305,82 @@
     {
       "type": "text",
       "text": "@l10n:note.access"
+    },
+    {
+      "type": "button",
+      "action": "location",
+      "title": "@l10n:action.location"
+    },
+    {
+      "type": "result",
+      "action": "location",
+      "fields": [
+        "host",
+        "source",
+        "output",
+        "offset",
+        "more"
+      ],
+      "columns": {
+        "host": {
+          "label": "@l10n:column.host"
+        },
+        "source": {
+          "label": "@l10n:column.source"
+        },
+        "output": {
+          "label": "@l10n:column.output"
+        },
+        "offset": {
+          "label": "@l10n:column.offset"
+        },
+        "more": {
+          "label": "@l10n:column.more"
+        }
+      }
+    },
+    {
+      "type": "toggle",
+      "id": "linksopen",
+      "title": "@l10n:field.linksopen"
+    },
+    {
+      "type": "group",
+      "visibleWhen": "linksopen",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:note.links"
+        },
+        {
+          "type": "number",
+          "id": "linkoffset",
+          "title": "@l10n:field.linkoffset",
+          "required": true,
+          "integer": true
+        },
+        {
+          "type": "button",
+          "action": "scope",
+          "title": "@l10n:action.scope"
+        },
+        {
+          "type": "result",
+          "action": "scope",
+          "fields": [
+            "name",
+            "status"
+          ],
+          "columns": {
+            "name": {
+              "label": "@l10n:column.name"
+            },
+            "status": {
+              "label": "@l10n:column.status"
+            }
+          }
+        }
+      ]
     },
     {
       "type": "number",
@@ -278,6 +408,152 @@
           "label": "@l10n:column.mediaType"
         }
       }
+    },
+    {
+      "type": "toggle",
+      "id": "batchopen",
+      "title": "@l10n:field.batchopen"
+    },
+    {
+      "type": "group",
+      "visibleWhen": "batchopen",
+      "children": [
+        {
+          "type": "multiselect",
+          "id": "selected",
+          "title": "@l10n:field.selected",
+          "source": "files",
+          "fields": [
+            "handle",
+            "name"
+          ],
+          "required": true
+        },
+        {
+          "type": "text",
+          "text": "@l10n:note.duplicates"
+        },
+        {
+          "type": "button",
+          "action": "duplicates",
+          "title": "@l10n:action.duplicates"
+        },
+        {
+          "type": "result",
+          "action": "duplicates",
+          "fields": [
+            "name",
+            "size",
+            "status",
+            "group",
+            "digest"
+          ],
+          "columns": {
+            "name": {
+              "label": "@l10n:column.name"
+            },
+            "size": {
+              "label": "@l10n:column.size"
+            },
+            "status": {
+              "label": "@l10n:column.status"
+            },
+            "group": {
+              "label": "@l10n:column.group"
+            },
+            "digest": {
+              "label": "@l10n:column.digest"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "text": "@l10n:note.rule"
+        },
+        {
+          "type": "input",
+          "id": "prefix",
+          "title": "@l10n:field.prefix"
+        },
+        {
+          "type": "input",
+          "id": "suffix",
+          "title": "@l10n:field.suffix"
+        },
+        {
+          "type": "number",
+          "id": "start",
+          "title": "@l10n:field.start",
+          "required": true,
+          "integer": true
+        },
+        {
+          "type": "button",
+          "action": "rename",
+          "title": "@l10n:action.rename"
+        },
+        {
+          "type": "result",
+          "action": "rename",
+          "fields": [
+            "index",
+            "source",
+            "name",
+            "status"
+          ],
+          "columns": {
+            "index": {
+              "label": "@l10n:column.index"
+            },
+            "source": {
+              "label": "@l10n:column.original"
+            },
+            "name": {
+              "label": "@l10n:column.target"
+            },
+            "status": {
+              "label": "@l10n:column.status"
+            }
+          }
+        },
+        {
+          "type": "text",
+          "text": "@l10n:note.conflict"
+        },
+        {
+          "type": "text",
+          "text": "@l10n:note.apply"
+        },
+        {
+          "type": "button",
+          "action": "applyrule",
+          "title": "@l10n:action.applyrule"
+        },
+        {
+          "type": "result",
+          "action": "applyrule",
+          "fields": [
+            "index",
+            "name",
+            "status",
+            "digest"
+          ],
+          "columns": {
+            "index": {
+              "label": "@l10n:column.index"
+            },
+            "name": {
+              "label": "@l10n:column.name"
+            },
+            "status": {
+              "label": "@l10n:column.status"
+            },
+            "digest": {
+              "label": "@l10n:column.digest"
+            }
+          }
+        }
+      ]
     },
     {
       "type": "picker",
