@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0 (unreleased)
+
+- Add a view-only transfer request for one selected file. Grant transfer separately on the host.
+
 ## 1.1.0 (unreleased)
 
 - Bind the widget to a single host-selected file. Re-select a file for older folder pins.

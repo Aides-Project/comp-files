@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "files",
   "name": "Files",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "minAidesVersion": "0.8.0",
   "description": "Compare files, preview conflicts and organize selected files on the workspace host.",
   "license": "MIT",
