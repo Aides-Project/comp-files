@@ -1,0 +1,164 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.locations.name",
+  "accessibility": "@l10n:locations.access",
+  "emptyState": "@l10n:locations.empty",
+  "errorState": "@l10n:locations.error",
+  "state": {
+    "folder": "",
+    "query": "",
+    "folderVersion": "",
+    "copyName": ""
+  },
+  "dataSources": [
+    {
+      "id": "browse",
+      "operation": "browse",
+      "name": "@l10n:locations.browse",
+      "input": {
+        "folder": "$state.folder",
+        "offset": 0,
+        "limit": 100,
+        "query": "$state.query"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "details",
+      "operation": "details",
+      "name": "@l10n:locations.details",
+      "input": {
+        "id": "$row.id",
+        "version": "$row.version"
+      }
+    },
+    {
+      "id": "download",
+      "operation": "download",
+      "name": "@l10n:locations.download",
+      "input": {
+        "id": "$row.id",
+        "version": "$row.version"
+      }
+    },
+    {
+      "id": "reveal",
+      "operation": "reveal",
+      "name": "@l10n:locations.reveal",
+      "input": {
+        "id": "$row.id",
+        "version": "$row.version"
+      }
+    },
+    {
+      "id": "preview",
+      "operation": "preview",
+      "name": "@l10n:locations.preview",
+      "input": {
+        "id": "$row.id",
+        "version": "$row.version"
+      }
+    },
+    {
+      "id": "open",
+      "operation": "open",
+      "name": "@l10n:locations.open",
+      "input": {
+        "id": "$row.id",
+        "version": "$row.version"
+      }
+    },
+    {
+      "id": "read",
+      "operation": "read",
+      "name": "@l10n:locations.read",
+      "input": {
+        "id": "$result.id",
+        "version": "$result.version"
+      }
+    },
+    {
+      "id": "create",
+      "operation": "create",
+      "name": "@l10n:locations.create",
+      "input": {
+        "folder": "$state.folder",
+        "version": "$state.folderVersion",
+        "name": "$state.copyName",
+        "bytes": "$result.bytes",
+        "digest": "$result.digest"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:locations.target"
+    },
+    {
+      "type": "text",
+      "text": "@l10n:locations.notice"
+    },
+    {
+      "type": "search",
+      "id": "query",
+      "title": "@l10n:locations.query"
+    },
+    {
+      "type": "list",
+      "source": "browse",
+      "fields": [
+        "name",
+        "kind",
+        "size",
+        "status"
+      ],
+      "columns": {
+        "name": {
+          "label": "@l10n:column.name"
+        },
+        "kind": {
+          "label": "@l10n:locations.kind"
+        },
+        "size": {
+          "label": "@l10n:column.size"
+        },
+        "status": {
+          "label": "@l10n:column.status"
+        }
+      },
+      "children": [
+        {
+          "type": "button",
+          "action": "details",
+          "title": "@l10n:locations.details"
+        },
+        {
+          "type": "button",
+          "action": "download",
+          "title": "@l10n:locations.download"
+        },
+        {
+          "type": "button",
+          "action": "reveal",
+          "title": "@l10n:locations.reveal"
+        },
+        {
+          "type": "button",
+          "action": "preview",
+          "title": "@l10n:locations.preview"
+        },
+        {
+          "type": "button",
+          "action": "open",
+          "title": "@l10n:locations.open"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "@l10n:locations.copy"
+    }
+  ]
+}

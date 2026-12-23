@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0 (unreleased)
+
+- Add the bilingual File locations view and a separate Mac selection for local files, iCloud Drive, mounted volumes and synced folders.
+- Expose approved Finder, Quick Look, open, download and verified copy actions through the native Locations browser.
+- Keep the host organizer, manual save, local Skill and pinned widget separate. Requires Aides 0.8.1. No file migration.
+
 ## 1.2.0 (unreleased)
 
 - Add a view-only transfer request for one selected file. Grant transfer separately on the host.

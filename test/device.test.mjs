@@ -74,3 +74,53 @@ test('Check device fixtures with the shared CLI', {skip:!process.env.AIDES_COMPO
     'test/fixtures/contracts-device.json','--json'], {encoding:'utf8'})
   assert.equal(JSON.parse(out).cases, fixtures.length)
 })
+
+import locations from '../component/views/locations.json' with {type:'json'}
+import sample from './fixtures/locations.json' with {type:'json'}
+import en from '../component/locales/en.json' with {type:'json'}
+import zh from '../component/locales/zh-Hans.json' with {type:'json'}
+
+test('Only metadata can load automatically. Display acts on the selected row revision', () => {
+  assert.equal(manifest.views.length, 2)
+  assert.deepEqual(manifest.views.find(v => v.id === 'locations').requires, ['connector:device'])
+  assert.equal(locations.presentationVersion, 4)
+  assert.equal(locations.dataSources.length, 1)
+  const [source] = locations.dataSources
+  assert.equal(source.operation, 'browse')
+  assert.deepEqual(source.input, {folder:'$state.folder',offset:0,limit:100,query:'$state.query'})
+  assert.equal(locations.state.folder, '')
+  const list = locations.layout.find(n => n.type === 'list')
+  assert.equal(list.source, source.id)
+  assert.deepEqual(list.fields, ['name','kind','size','status'])
+  assert.deepEqual(list.children.map(n => n.action).sort(), ['details','download','open','preview','reveal'])
+  for (const node of list.children) {
+    const operation = locations.actions.find(a => a.id === node.action)
+    assert.equal(node.type, 'button')
+    assert.equal(operation.operation, node.action)
+    assert.deepEqual(operation.input, {id:'$row.id',version:'$row.version'})
+  }
+  assert.deepEqual(sample.browse, fixtures.find(r => r.operation === 'browse' && r.expect === 'accept').output)
+})
+
+test('Raw copy steps are reserved for the native copy flow, with no generic controls or byte state', () => {
+  const actions = locations.actions
+  assert.deepEqual(actions.map(a => a.operation).sort(), ['create','details','download','open','preview','read','reveal'])
+  assert.doesNotMatch(JSON.stringify([locations.state,locations.layout,locations.dataSources]),
+    /"(bytes|digest|create|read|handle|path|device|bookmark|credential)"/)
+  assert.deepEqual(actions.find(a => a.operation === 'read').input, {id:'$result.id',version:'$result.version'})
+  const create = actions.find(a => a.operation === 'create').input
+  assert.equal(create.bytes, '$result.bytes')
+  assert.equal(create.digest, '$result.digest')
+})
+
+test('Location labels and recovery messages have English and Chinese text', () => {
+  assert.equal(en['component.description'], manifest.description)
+  for (const key of ['connector.device.name','view.locations.name',
+    ...Array.from(JSON.stringify(locations).matchAll(/@l10n:([^"]+)/g), m => m[1])]) {
+    assert(en[key]?.trim() && zh[key]?.trim(), key)
+  }
+  for (const op of connector.operations) {
+    assert.equal(en['locations.' + op.id], op.name)
+    assert.equal(zh['locations.' + op.id], op.aliases[0])
+  }
+})

@@ -1,0 +1,36 @@
+{
+  "browse": {
+    "items": [
+      {
+        "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+        "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "name": "Agenda.txt",
+        "kind": "file",
+        "size": 3,
+        "status": "local",
+        "location": "local"
+      },
+      {
+        "id": "B2F7FC7A-D12C-400A-AEF1-0F7F84498521",
+        "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "name": "Minutes.pdf",
+        "kind": "file",
+        "size": 512,
+        "status": "cloudOnly",
+        "location": "iCloud",
+        "issue": "download"
+      },
+      {
+        "id": "564D6006-A26D-4BB7-960C-9ED290D499A5",
+        "name": "Reports",
+        "kind": "folder",
+        "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "status": "unknown",
+        "location": "mounted"
+      }
+    ],
+    "offset": 3,
+    "more": false,
+    "status": "ok"
+  }
+}

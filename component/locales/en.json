@@ -1,6 +1,6 @@
 {
   "component.name": "Files",
-  "component.description": "Compare files, preview conflicts and organize selected files on the workspace host.",
+  "component.description": "Browse authorized locations, preview files on a selected Mac and organize files on the workspace host.",
   "view.organizer.name": "Files",
   "widget.pinned.name": "Pinned file",
   "connector.files.name": "Selected files",
@@ -84,5 +84,22 @@
   "action.applyrule": "Review batch rename…",
   "note.receive": "To save the selected file here, allow listing, reading and transfer on the workspace host. Choose a new name on this Mac. The original stays on the host.",
   "action.receive": "Save a copy on this Mac…",
-  "connector.device.name": "Files on a Mac"
+  "connector.device.name": "Files on a Mac",
+  "view.locations.name": "File locations",
+  "locations.access": "Browse files and request an action on the selected Mac.",
+  "locations.empty": "No matching items. Check the selected location and search again.",
+  "locations.error": "Reconnect and unlock the selected Mac. If access or the file changed, select it again. Check the destination before retrying a copy.",
+  "locations.target": "Selected Mac and location",
+  "locations.notice": "Finder, Quick Look and Open run on the selected Mac. Download cloud-only files there first. To use a file elsewhere, review a separate copy.",
+  "locations.query": "Search this folder",
+  "locations.kind": "Kind",
+  "locations.copy": "Save a copy from Locations. Review both locations and choose an unused name. A local save does not confirm cloud sync.",
+  "locations.browse": "Browse the selected location",
+  "locations.details": "Check file details",
+  "locations.download": "Download to the selected Mac",
+  "locations.reveal": "Show in Finder",
+  "locations.preview": "Preview on the selected Mac",
+  "locations.open": "Open on the selected Mac",
+  "locations.read": "Read a file for an approved copy",
+  "locations.create": "Save a new copy"
 }
