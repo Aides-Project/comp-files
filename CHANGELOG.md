@@ -3,6 +3,7 @@
 ## 1.2.0 (unreleased)
 
 - Add a view-only transfer request for one selected file. Grant transfer separately on the host.
+- Add a bilingual save button to the single-file controls. The desktop app handles destination selection and verification.
 
 ## 1.1.0 (unreleased)
 

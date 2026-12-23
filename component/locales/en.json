@@ -81,5 +81,7 @@
   "field.start": "Starting number (0–9999)",
   "action.rename": "Preview names and conflicts",
   "note.apply": "Review all paths in the approval. All rows must be ready. Preview again after edits or other actions.",
-  "action.applyrule": "Review batch rename…"
+  "action.applyrule": "Review batch rename…",
+  "note.receive": "To save the selected file here, allow listing, reading and transfer on the workspace host. Choose a new name on this Mac. The original stays on the host.",
+  "action.receive": "Save a copy on this Mac…"
 }

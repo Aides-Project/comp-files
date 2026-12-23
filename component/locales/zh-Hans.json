@@ -81,5 +81,7 @@
   "field.start": "起始编号（0–9999）",
   "action.rename": "预览文件名和冲突",
   "note.apply": "请在审批中核对所有路径。全部为 ready 才能提交。编辑或执行其他操作后需重新预览。",
-  "action.applyrule": "审批批量改名…"
+  "action.applyrule": "审批批量改名…",
+  "note.receive": "请在工作区主机上允许列举、读取和传输所选文件。在这台 Mac 上另选未占用的文件名，原件保留在主机上。",
+  "action.receive": "在这台 Mac 上另存副本…"
 }

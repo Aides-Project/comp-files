@@ -51,6 +51,15 @@
       "name": "@l10n:action.digest"
     },
     {
+      "id": "receive",
+      "operation": "receive",
+      "input": {
+        "handle": "$state.first",
+        "transfer": true
+      },
+      "name": "@l10n:action.receive"
+    },
+    {
       "id": "otherdigest",
       "operation": "digest",
       "input": {
@@ -623,6 +632,15 @@
           "label": "@l10n:column.digest"
         }
       }
+    },
+    {
+      "type": "text",
+      "text": "@l10n:note.receive"
+    },
+    {
+      "type": "button",
+      "action": "receive",
+      "title": "@l10n:action.receive"
     },
     {
       "type": "toggle",

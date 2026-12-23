@@ -95,3 +95,20 @@ test('Explicit scope, duplicate and rename actions keep handles out of rendered 
   assert.deepEqual(fields('rename'),['index','source','name','status'])
   assert.deepEqual(page.actions.filter(a=>JSON.stringify(a.input).includes('$result.')).map(a=>a.id),['applyrule'])
 })
+
+test('Only the bilingual save button requests a transfer from the current single selection',()=>{
+  const controls=nodes=>nodes.flatMap(n=>[n,...controls(n.children??[])])
+  const layout=controls(page.layout)
+  assert.equal(page.state.first,'')
+  assert.deepEqual(layout.find(n=>n.id==='first'),{
+    type:'picker',id:'first',title:'@l10n:field.first',required:true,source:'files',fields:['handle','name']
+  })
+  const name='@l10n:action.receive'
+  assert.deepEqual(page.actions.filter(a=>a.operation==='receive'||Object.hasOwn(a.input,'transfer')),[
+    {id:'receive',operation:'receive',input:{handle:'$state.first',transfer:true},name}
+  ])
+  assert.deepEqual(layout.filter(n=>n.action==='receive'),[{type:'button',action:'receive',title:name}])
+  assert.equal(en['action.receive'],'Save a copy on this Mac…')
+  assert.equal(zh['action.receive'],'在这台 Mac 上另存副本…')
+  assert.doesNotMatch(JSON.stringify([page.dataSources,page.state,widget]),/receive|transfer/)
+})
