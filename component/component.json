@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "files",
   "name": "Files",
-  "version": "1.2.0",
-  "minAidesVersion": "0.8.0",
+  "version": "1.3.0",
+  "minAidesVersion": "0.8.1",
   "description": "Compare files, preview conflicts and organize selected files on the workspace host.",
   "license": "MIT",
   "keywords": [
@@ -29,6 +29,11 @@
       "id": "pins",
       "name": "Pinned file metadata",
       "entry": "connector/pins.json"
+    },
+    {
+      "id": "device",
+      "name": "Files on a Mac",
+      "entry": "connector/device.json"
     }
   ],
   "skills": [

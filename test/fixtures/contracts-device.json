@@ -1,0 +1,1312 @@
+[
+  {
+    "connector": "device",
+    "operation": "browse",
+    "caller": "view",
+    "input": {
+      "folder": "",
+      "offset": 0,
+      "limit": 100,
+      "query": ""
+    },
+    "output": {
+      "items": [
+        {
+          "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "name": "Agenda.txt",
+          "kind": "file",
+          "size": 3,
+          "status": "local",
+          "location": "local"
+        },
+        {
+          "id": "B2F7FC7A-D12C-400A-AEF1-0F7F84498521",
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "name": "Minutes.pdf",
+          "kind": "file",
+          "size": 512,
+          "status": "cloudOnly",
+          "location": "iCloud",
+          "issue": "download"
+        },
+        {
+          "id": "564D6006-A26D-4BB7-960C-9ED290D499A5",
+          "name": "Reports",
+          "kind": "folder",
+          "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "status": "unknown",
+          "location": "mounted"
+        }
+      ],
+      "offset": 3,
+      "more": false,
+      "status": "ok"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "device",
+    "operation": "browse",
+    "caller": "agent",
+    "input": {
+      "folder": "",
+      "offset": 0,
+      "limit": 100,
+      "query": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "browse",
+    "caller": "widget",
+    "input": {
+      "folder": "",
+      "offset": 0,
+      "limit": 100,
+      "query": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "browse",
+    "caller": "view",
+    "input": {
+      "folder": "",
+      "offset": 0,
+      "limit": 100,
+      "query": "",
+      "path": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "browse",
+    "caller": "view",
+    "input": {
+      "folder": "",
+      "offset": 0,
+      "limit": 100,
+      "query": "",
+      "device": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "browse",
+    "caller": "view",
+    "input": {
+      "folder": "",
+      "offset": 0,
+      "query": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "browse",
+    "caller": "view",
+    "input": {
+      "folder": "",
+      "offset": 0,
+      "limit": 100,
+      "query": ""
+    },
+    "output": {
+      "items": [
+        {
+          "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "name": "Agenda.txt",
+          "kind": "file",
+          "size": 3,
+          "status": "local",
+          "location": "local"
+        },
+        {
+          "id": "B2F7FC7A-D12C-400A-AEF1-0F7F84498521",
+          "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "name": "Minutes.pdf",
+          "kind": "file",
+          "size": 512,
+          "status": "cloudOnly",
+          "location": "iCloud",
+          "issue": "download"
+        },
+        {
+          "id": "564D6006-A26D-4BB7-960C-9ED290D499A5",
+          "name": "Reports",
+          "kind": "folder",
+          "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "status": "unknown",
+          "location": "mounted"
+        }
+      ],
+      "offset": 3,
+      "more": false,
+      "status": "ok",
+      "url": "file:///example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "details",
+    "caller": "view",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Agenda.txt",
+      "kind": "file",
+      "size": 3,
+      "status": "local",
+      "location": "local"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "device",
+    "operation": "details",
+    "caller": "agent",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "details",
+    "caller": "widget",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "details",
+    "caller": "view",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "path": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "details",
+    "caller": "view",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "device": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "details",
+    "caller": "view",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "details",
+    "caller": "view",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Agenda.txt",
+      "kind": "file",
+      "size": 3,
+      "status": "local",
+      "location": "local",
+      "url": "file:///example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "download",
+    "caller": "view",
+    "input": {
+      "id": "B2F7FC7A-D12C-400A-AEF1-0F7F84498521",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "id": "B2F7FC7A-D12C-400A-AEF1-0F7F84498521",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Minutes.pdf",
+      "kind": "file",
+      "size": 512,
+      "status": "synced",
+      "location": "iCloud"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "device",
+    "operation": "download",
+    "caller": "agent",
+    "input": {
+      "id": "B2F7FC7A-D12C-400A-AEF1-0F7F84498521",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "download",
+    "caller": "widget",
+    "input": {
+      "id": "B2F7FC7A-D12C-400A-AEF1-0F7F84498521",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "download",
+    "caller": "view",
+    "input": {
+      "id": "B2F7FC7A-D12C-400A-AEF1-0F7F84498521",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "path": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "download",
+    "caller": "view",
+    "input": {
+      "id": "B2F7FC7A-D12C-400A-AEF1-0F7F84498521",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "device": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "download",
+    "caller": "view",
+    "input": {
+      "id": "B2F7FC7A-D12C-400A-AEF1-0F7F84498521"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "download",
+    "caller": "view",
+    "input": {
+      "id": "B2F7FC7A-D12C-400A-AEF1-0F7F84498521",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "id": "B2F7FC7A-D12C-400A-AEF1-0F7F84498521",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Minutes.pdf",
+      "kind": "file",
+      "size": 512,
+      "status": "synced",
+      "location": "iCloud",
+      "url": "file:///example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "reveal",
+    "caller": "view",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "status": "ok"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "device",
+    "operation": "reveal",
+    "caller": "agent",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "reveal",
+    "caller": "widget",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "reveal",
+    "caller": "view",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "path": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "reveal",
+    "caller": "view",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "device": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "reveal",
+    "caller": "view",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "reveal",
+    "caller": "view",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "status": "ok",
+      "url": "file:///example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "preview",
+    "caller": "view",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "status": "ok"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "device",
+    "operation": "preview",
+    "caller": "agent",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "preview",
+    "caller": "widget",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "preview",
+    "caller": "view",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "path": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "preview",
+    "caller": "view",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "device": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "preview",
+    "caller": "view",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "preview",
+    "caller": "view",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "status": "ok",
+      "url": "file:///example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "open",
+    "caller": "view",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "status": "ok"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "device",
+    "operation": "open",
+    "caller": "agent",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "open",
+    "caller": "widget",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "open",
+    "caller": "view",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "path": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "open",
+    "caller": "view",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "device": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "open",
+    "caller": "view",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "open",
+    "caller": "view",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "status": "ok",
+      "url": "file:///example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "read",
+    "caller": "view",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "bytes": "YWJj",
+      "digest": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+      "size": 3,
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "device",
+    "operation": "read",
+    "caller": "agent",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "read",
+    "caller": "widget",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "read",
+    "caller": "view",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "path": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "read",
+    "caller": "view",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "device": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "read",
+    "caller": "view",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "read",
+    "caller": "view",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "bytes": "YWJj",
+      "digest": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+      "size": 3,
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "url": "file:///example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "folder": "",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "New.txt",
+      "bytes": "YWJj",
+      "digest": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+    },
+    "output": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "New.txt",
+      "kind": "file",
+      "size": 3,
+      "status": "local",
+      "location": "local",
+      "digest": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "device",
+    "operation": "create",
+    "caller": "agent",
+    "input": {
+      "folder": "",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "New.txt",
+      "bytes": "YWJj",
+      "digest": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "create",
+    "caller": "widget",
+    "input": {
+      "folder": "",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "New.txt",
+      "bytes": "YWJj",
+      "digest": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "folder": "",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "New.txt",
+      "bytes": "YWJj",
+      "digest": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+      "path": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "folder": "",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "New.txt",
+      "bytes": "YWJj",
+      "digest": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+      "device": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "folder": "",
+      "name": "New.txt",
+      "bytes": "YWJj",
+      "digest": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "folder": "",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "New.txt",
+      "bytes": "YWJj",
+      "digest": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+    },
+    "output": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "New.txt",
+      "kind": "file",
+      "size": 3,
+      "status": "local",
+      "location": "local",
+      "digest": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+      "url": "file:///example"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "browse",
+    "caller": "view",
+    "input": {
+      "folder": "564D6006-A26D-4BB7-960C-9ED290D499A5",
+      "offset": 0,
+      "limit": 100,
+      "query": "报告"
+    },
+    "output": {
+      "items": [],
+      "offset": 0,
+      "more": false,
+      "status": "empty"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "device",
+    "operation": "browse",
+    "caller": "view",
+    "input": {
+      "folder": "",
+      "offset": 2,
+      "limit": 100,
+      "query": ""
+    },
+    "output": {
+      "items": [
+        {
+          "id": "564D6006-A26D-4BB7-960C-9ED290D499A5",
+          "name": "Reports",
+          "kind": "package",
+          "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "status": "pendingUpload",
+          "location": "synced"
+        }
+      ],
+      "offset": 4,
+      "more": true,
+      "status": "partial"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "device",
+    "operation": "details",
+    "caller": "view",
+    "input": {
+      "id": "",
+      "version": ""
+    },
+    "output": {
+      "id": "564D6006-A26D-4BB7-960C-9ED290D499A5",
+      "name": "Reports",
+      "kind": "folder",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "status": "unknown",
+      "location": "mounted"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "device",
+    "operation": "browse",
+    "caller": "view",
+    "input": {
+      "folder": "",
+      "offset": -1,
+      "limit": 100,
+      "query": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "browse",
+    "caller": "view",
+    "input": {
+      "folder": "",
+      "offset": 4097,
+      "limit": 100,
+      "query": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "browse",
+    "caller": "view",
+    "input": {
+      "folder": "",
+      "offset": 0,
+      "limit": 0,
+      "query": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "browse",
+    "caller": "view",
+    "input": {
+      "folder": "",
+      "offset": 0,
+      "limit": 101,
+      "query": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "browse",
+    "caller": "view",
+    "input": {
+      "folder": "",
+      "offset": 0,
+      "limit": 100,
+      "query": "",
+      "download": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "details",
+    "caller": "view",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Agenda.txt",
+      "kind": "file",
+      "size": 3,
+      "status": "local",
+      "location": "local",
+      "issue": "none"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "details",
+    "caller": "view",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Agenda.txt",
+      "kind": "file",
+      "size": 3,
+      "status": "available",
+      "location": "local"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "details",
+    "caller": "view",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Agenda.txt",
+      "kind": "alias",
+      "size": 3,
+      "status": "local",
+      "location": "local"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "details",
+    "caller": "view",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Agenda.txt",
+      "kind": "file",
+      "size": 3,
+      "status": "local",
+      "location": "remote"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "details",
+    "caller": "view",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "Agenda.txt",
+      "kind": "file",
+      "size": -1,
+      "status": "local",
+      "location": "local"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "details",
+    "caller": "view",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "",
+      "name": "Agenda.txt",
+      "kind": "file",
+      "size": 3,
+      "status": "local",
+      "location": "local"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "reveal",
+    "caller": "view",
+    "input": {
+      "id": "",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "reveal",
+    "caller": "view",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "open",
+    "caller": "view",
+    "input": {
+      "id": "",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "open",
+    "caller": "view",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "preview",
+    "caller": "view",
+    "input": {
+      "id": "",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "preview",
+    "caller": "view",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "download",
+    "caller": "view",
+    "input": {
+      "id": "",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "download",
+    "caller": "view",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "read",
+    "caller": "view",
+    "input": {
+      "id": "",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "read",
+    "caller": "view",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "reveal",
+    "caller": "view",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "status": "ok",
+      "bytes": "YWJj"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "reveal",
+    "caller": "view",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "status": "unknown"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "reveal",
+    "caller": "view",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "app": "Finder"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "preview",
+    "caller": "view",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "status": "ok",
+      "bytes": "YWJj"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "preview",
+    "caller": "view",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "status": "unknown"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "preview",
+    "caller": "view",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "app": "Finder"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "open",
+    "caller": "view",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "status": "ok",
+      "bytes": "YWJj"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "open",
+    "caller": "view",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "status": "unknown"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "open",
+    "caller": "view",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "app": "Finder"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "folder": "",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "",
+      "bytes": "YWJj",
+      "digest": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "folder": "",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "New.txt",
+      "bytes": "YWJj",
+      "digest": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+      "overwrite": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "folder": "",
+      "version": "",
+      "name": "New.txt",
+      "bytes": "YWJj",
+      "digest": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "folder": "",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "New.txt",
+      "bytes": "YWJj",
+      "digest": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "read",
+    "caller": "view",
+    "input": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "output": {
+      "bytes": "YWJj",
+      "digest": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+      "size": 196609,
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "device",
+    "operation": "create",
+    "caller": "view",
+    "input": {
+      "folder": "",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "New.txt",
+      "bytes": "YWJj",
+      "digest": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+    },
+    "output": {
+      "id": "DC8CBE15-CE0F-487D-9504-CFAF92D7E132",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "name": "New.txt",
+      "kind": "folder",
+      "size": 3,
+      "status": "local",
+      "location": "local",
+      "digest": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+    },
+    "expect": "deny"
+  }
+]

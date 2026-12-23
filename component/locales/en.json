@@ -83,5 +83,6 @@
   "note.apply": "Review all paths in the approval. All rows must be ready. Preview again after edits or other actions.",
   "action.applyrule": "Review batch rename…",
   "note.receive": "To save the selected file here, allow listing, reading and transfer on the workspace host. Choose a new name on this Mac. The original stays on the host.",
-  "action.receive": "Save a copy on this Mac…"
+  "action.receive": "Save a copy on this Mac…",
+  "connector.device.name": "Files on a Mac"
 }

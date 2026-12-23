@@ -1,0 +1,814 @@
+{
+  "resources": [
+    {
+      "id": "apple",
+      "type": "resource"
+    }
+  ],
+  "operations": [
+    {
+      "id": "browse",
+      "name": "Browse the selected location",
+      "aliases": [
+        "浏览所选位置"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "folder": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 36
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4096
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "query": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          }
+        },
+        "required": [
+          "folder",
+          "offset",
+          "limit",
+          "query"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "file",
+                    "folder",
+                    "package"
+                  ]
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "size": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "local",
+                    "cloudOnly",
+                    "downloading",
+                    "pendingUpload",
+                    "synced",
+                    "conflict",
+                    "error",
+                    "unknown"
+                  ]
+                },
+                "location": {
+                  "type": "string",
+                  "enum": [
+                    "local",
+                    "iCloud",
+                    "mounted",
+                    "synced"
+                  ]
+                },
+                "issue": {
+                  "type": "string",
+                  "enum": [
+                    "signIn",
+                    "iCloudUnavailable",
+                    "noSpace",
+                    "permission",
+                    "offline",
+                    "retry",
+                    "download",
+                    "refresh"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "kind",
+                "version",
+                "status",
+                "location"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4096
+          },
+          "more": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial"
+            ]
+          }
+        },
+        "required": [
+          "items",
+          "offset",
+          "more",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "read"
+      ],
+      "resources": [
+        "apple"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "apple",
+        "action": "read",
+        "version": 1,
+        "profile": {
+          "id": "apple.files"
+        }
+      }
+    },
+    {
+      "id": "details",
+      "name": "Check file details",
+      "aliases": [
+        "查看文件详情"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 36
+          },
+          "version": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "id",
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "file",
+              "folder",
+              "package"
+            ]
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "local",
+              "cloudOnly",
+              "downloading",
+              "pendingUpload",
+              "synced",
+              "conflict",
+              "error",
+              "unknown"
+            ]
+          },
+          "location": {
+            "type": "string",
+            "enum": [
+              "local",
+              "iCloud",
+              "mounted",
+              "synced"
+            ]
+          },
+          "issue": {
+            "type": "string",
+            "enum": [
+              "signIn",
+              "iCloudUnavailable",
+              "noSpace",
+              "permission",
+              "offline",
+              "retry",
+              "download",
+              "refresh"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "kind",
+          "version",
+          "status",
+          "location"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "read"
+      ],
+      "resources": [
+        "apple"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "apple",
+        "action": "read",
+        "version": 1,
+        "profile": {
+          "id": "apple.files"
+        }
+      }
+    },
+    {
+      "id": "download",
+      "name": "Download to the selected Mac",
+      "aliases": [
+        "下载到所选 Mac"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "id",
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "file",
+              "folder",
+              "package"
+            ]
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "local",
+              "cloudOnly",
+              "downloading",
+              "pendingUpload",
+              "synced",
+              "conflict",
+              "error",
+              "unknown"
+            ]
+          },
+          "location": {
+            "type": "string",
+            "enum": [
+              "local",
+              "iCloud",
+              "mounted",
+              "synced"
+            ]
+          },
+          "issue": {
+            "type": "string",
+            "enum": [
+              "signIn",
+              "iCloudUnavailable",
+              "noSpace",
+              "permission",
+              "offline",
+              "retry",
+              "download",
+              "refresh"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "kind",
+          "version",
+          "status",
+          "location"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "read",
+        "execute"
+      ],
+      "resources": [
+        "apple"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "apple",
+        "action": "execute",
+        "version": 1,
+        "profile": {
+          "id": "apple.files"
+        }
+      }
+    },
+    {
+      "id": "reveal",
+      "name": "Show in Finder",
+      "aliases": [
+        "在访达中显示"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "id",
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "read",
+        "execute"
+      ],
+      "resources": [
+        "apple"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "apple",
+        "action": "execute",
+        "version": 1,
+        "profile": {
+          "id": "apple.files"
+        }
+      }
+    },
+    {
+      "id": "preview",
+      "name": "Preview on the selected Mac",
+      "aliases": [
+        "在所选 Mac 上快速查看"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "id",
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "read",
+        "execute"
+      ],
+      "resources": [
+        "apple"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "apple",
+        "action": "execute",
+        "version": 1,
+        "profile": {
+          "id": "apple.files"
+        }
+      }
+    },
+    {
+      "id": "open",
+      "name": "Open on the selected Mac",
+      "aliases": [
+        "在所选 Mac 上打开"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "id",
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "read",
+        "execute"
+      ],
+      "resources": [
+        "apple"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "apple",
+        "action": "execute",
+        "version": 1,
+        "profile": {
+          "id": "apple.files"
+        }
+      }
+    },
+    {
+      "id": "read",
+      "name": "Read a file for an approved copy",
+      "aliases": [
+        "为已批准的副本读取文件"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "id",
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "bytes": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 262144
+          },
+          "digest": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 196608
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "bytes",
+          "digest",
+          "size",
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "read"
+      ],
+      "resources": [
+        "apple"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "apple",
+        "action": "read",
+        "version": 1,
+        "profile": {
+          "id": "apple.files"
+        }
+      }
+    },
+    {
+      "id": "create",
+      "name": "Save a new copy",
+      "aliases": [
+        "另存新副本"
+      ],
+      "input": {
+        "type": "object",
+        "properties": {
+          "folder": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 36
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "bytes": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 262144
+          },
+          "digest": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "folder",
+          "version",
+          "name",
+          "bytes",
+          "digest"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "file"
+            ]
+          },
+          "version": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 196608
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "local",
+              "cloudOnly",
+              "downloading",
+              "pendingUpload",
+              "synced",
+              "conflict",
+              "error",
+              "unknown"
+            ]
+          },
+          "location": {
+            "type": "string",
+            "enum": [
+              "local",
+              "iCloud",
+              "mounted",
+              "synced"
+            ]
+          },
+          "issue": {
+            "type": "string",
+            "enum": [
+              "signIn",
+              "iCloudUnavailable",
+              "noSpace",
+              "permission",
+              "offline",
+              "retry",
+              "download",
+              "refresh"
+            ]
+          },
+          "digest": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "kind",
+          "version",
+          "size",
+          "status",
+          "location",
+          "digest"
+        ],
+        "additionalProperties": false
+      },
+      "effects": [
+        "create"
+      ],
+      "resources": [
+        "apple"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "capability": "apple",
+        "action": "create",
+        "version": 1,
+        "profile": {
+          "id": "apple.files"
+        }
+      }
+    }
+  ]
+}
