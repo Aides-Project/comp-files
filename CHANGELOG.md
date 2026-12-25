@@ -1,24 +1,41 @@
 # Changelog
 
-## 1.3.0 (unreleased)
+## Unreleased
 
-- Add the bilingual File locations view and a separate Mac selection for local files, iCloud Drive, mounted volumes and synced folders.
-- Expose approved Finder, Quick Look, open, download and verified copy actions through the native Locations browser.
-- Keep the host organizer, manual save, local Skill and pinned widget separate. Requires Aides 0.8.1. No file migration.
+### Added
 
-## 1.2.0 (unreleased)
+- The planned 1.3.0 build adds the File locations view in English and Simplified Chinese. Choose a separate Mac location for local files, iCloud Drive, mounted volumes or synced folders.
+- Request Finder, Quick Look, Open, download and verified copy actions from the native Locations browser.
 
-- Add a view-only transfer request for one selected file. Grant transfer separately on the host.
-- Add a bilingual save button to the single-file controls. The desktop app handles destination selection and verification.
+### Upgrade
 
-## 1.1.0 (unreleased)
+- Grant Mac access separately. The host organizer, manual save, local Skill and pinned widget keep their existing scopes. No files need migration.
 
-- Bind the widget to a single host-selected file. Re-select a file for older folder pins.
-- Add manual folder diagnostics, byte-verified groups and rename previews for up to 32 selected files.
-- Add English and Simplified Chinese batch controls. Pass only the latest conflict-free preview to the move approval.
+## 1.2.0
 
-## 1.0.0 (unreleased)
+### Added
 
-- Add scoped listing, native preview, SHA-256 and byte verification.
-- Preview conflicts, propose bounded batches and reconcile interrupted changes.
-- Add English and Simplified Chinese review forms, recovery lookup and an independently bound pinned-file widget.
+- Save one selected host file with a new button in English and Simplified Chinese. The desktop app handles destination selection and verification.
+
+### Upgrade
+
+- Grant transfer separately on the host to use this view-only action.
+
+## 1.1.0
+
+### Added
+
+- Check folder details, see byte-verified groups and preview renames for up to 32 selected files.
+- Use batch controls in English and Simplified Chinese. Only the latest conflict-free preview can proceed to move approval.
+
+### Upgrade
+
+- The widget now requires one host-selected file. Replace older folder pins by choosing an individual file.
+
+## 1.0.0
+
+### Added
+
+- List selected files, preview them in Aides and verify matches with SHA-256 and byte comparisons.
+- Preview conflicts, propose changes in bounded batches and reconcile interrupted operations.
+- Review changes and look up receipts in English or Simplified Chinese. Bind a pinned-file widget independently.

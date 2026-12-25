@@ -1,8 +1,121 @@
 # Files
 
-Browse authorized locations, preview a file on its own Mac and organize files on the workspace host. Files 1.3 requires Aides 0.8.1 with host file v1 and apple v1. Chat organization uses a local model.
+## Overview
 
-## File locations
+Files helps you find duplicate reports, review proposed names and organize
+selected files on the Mac that hosts your Aides workspace. You can work in
+the Files view or ask a local Chat model to prepare a plan. You review the
+source and destination before any changes.
+
+## Features
+
+- Filter and sort files, preview one file, compare text or verify a byte match.
+- Preview conflicts before copying, moving, renaming or creating a folder.
+  Review changes individually, in pairs or in batches of up to 32.
+- Save one selected file on the Mac running the view. The original stays
+  on the host.
+- Pin a single file to see its name, size and media type in a widget.
+- Check each result in an approval receipt after an interruption.
+
+## Getting started
+
+1. Install **Files** from the signed official catalog in Aides and add it to
+   an Area. Keep a separate backup before reorganizing files.
+2. Enable **Selected files**. Choose a file or folder on the workspace host
+   and allow listing. A single file selection gives no access to its siblings.
+3. Bind the **Files** view to the connection and open it. Grant read access
+   to preview a file. To use Chat, bind **Organize selected files** to the
+   same connection and select the Skill in that Area.
+
+The table filters and sorts the current 50 items. Increase the offset by 50
+and reload to see the next page. With a folder grant, use **Check host and
+folders** to verify the host and folder names. **Inspect skipped hard links**
+lists up to 50 excluded names at a time. Use the next offset from the folder
+check if more remain.
+
+## Examples
+
+### Check for duplicates
+
+Try “Check the selected reports for duplicate content and show the evidence.”
+In the view, open **Check duplicates or rename a batch**, select 2–32 files
+and choose **Check for duplicates**.
+
+Equal sizes identify candidates. The host hashes whole groups of the same
+size within a 256 MiB budget per call. Only files in the same verified group
+in one response matched byte for byte. A `limit` result leaves that group
+unresolved. Symbolic links, hard links and subfolders are excluded. A missing
+entry tells you nothing about whether a file is unique.
+
+### Rename in order
+
+Try “Prefix my selected text files with Week-, number them from 007 and show
+conflicts before renaming.” In the batch controls, select files in order,
+enter `Week-` as the prefix and start at 7. The first names would be
+`Week-007.txt` and `Week-008.txt`. Start at zero to keep the original stems.
+Values from 1 to 9999 use at least three digits. Extensions stay intact.
+The prefix and suffix together can use up to 180 UTF-8 bytes.
+
+Preview every row. Case-insensitive collisions and swaps block moves. Edit
+the rule or selection and preview again until all rows are ready. Other
+actions and form edits clear the preview. Check both paths in the approval
+before accepting the exact names. For individual names or copies, use the
+single-file or paired controls. If one row conflicts, preview the ready
+subset separately. A batch accepts 1–32 rows and up to 256 MiB of copies.
+Across volumes, make a separate copy and keep the original.
+
+### Save a copy or pin a file
+
+- Choose one **Source file**, click **Save a copy on this Mac…** and choose
+  an unused destination in the native save dialog. This uses the workspace
+  connection and saves directly to the destination you pick. If the dialog is unavailable,
+  check both Aides versions and the source grants. After an interruption,
+  check the destination and reconnect before selecting the source again.
+- For a widget, create a separate **Pinned file metadata** connection. Use
+  **Choose file**, allow only **List files** and bind **Pinned file** to it.
+  Re-select a changed file and save the widget again. Replace older folder
+  pins with individual files. Even a folder with just one file is ineligible.
+
+### Check an interrupted change
+
+Open **Check a receipt after an interruption** and enter the approval UUID
+on the same device, entry and connection. Only `ok` confirms a successful
+row. For an unknown or partial result, check both folders before proposing
+anything else. Never replay the whole batch automatically. Reopen a changed
+selection after a conflict, host restart or reconnection.
+
+## Requirements
+
+Files 1.2.0 requires Aides 0.8.0 or later with host file v1. Chat organization
+requires a local model. No separate service account is required. Leave an
+incompatible build disabled and use the last compatible version offered by
+the signed catalog.
+
+## Permissions
+
+- **List** allows metadata and folder diagnostics. **Read** allows hashes,
+  byte comparisons, previews and copies. File contents never load
+  automatically. The widget receives no path, handle, digest or content.
+- Select an output folder separately and grant creation to make folders or
+  copies. Moving requires source move permission. To rename in place, choose
+  the same folder for both roles. Files never requests overwrite or deletion.
+- **Transfer** is optional. Saving to the viewing Mac requires list, read
+  and transfer on the host. Only the view can request that transfer.
+  Files runs no commands or background transfers.
+
+Disable the Area or revoke the connection to stop access. Bind again after a
+scope change. Files has no component database to migrate. Removing Files
+leaves originals and saved copies where they are and preserves approved
+changes. Revoking access also leaves saved copies in place.
+
+## Development
+
+### File locations preview
+
+The 1.3.0 development build adds **File locations** and requires Aides 0.8.1
+with host file v1 and Apple v1. Review the new capabilities before upgrading.
+A host selection or widget pin grants no device access. Use an isolated
+debug host to test the following workflow.
 
 In an Area, choose **Files on a Mac**, select the Mac and grant **Browse**. On that Mac pick one file or folder, then bind **File locations** to the new connection. Add a separate connection for each root. Choose local files, iCloud Drive, a mounted volume or a synced folder on that Mac. A synced folder and a cloud API connection have separate permissions. Aides never asks for an Apple Account password.
 
@@ -14,17 +127,7 @@ Open **File locations** or the **Locations** tab in **Files**. Choose a source b
 
 Device files have no automatic content reads, Chat, widget or background actions. A Grapher document requires the separate Mathematics workflow and its own permission.
 
-## Organize selected host files
-
-Compare, copy, move and rename selected files on the workspace host. In a selected Area, enable Selected files, choose a file or folder on the host and bind the Skill. Grant list for folder metadata and read separately for hashes, byte comparisons or previews. The selected file alone works without a directory grant. Transfer is a separate, optional grant for manual saves to this Mac. Chat and the widget cannot request it. Files runs no commands and performs no background transfers.
-
-Try “Check the selected reports for duplicate content and show the evidence.” Equal sizes identify candidates. Select 2–32 files for each duplicate check. The host hashes whole equal-size groups within 256 MiB per call. Only files in the same verified group passed byte comparison. A limit leaves that group unresolved. Group numbers apply to one response. The host excludes symbolic links, hard links and subfolders. A missing entry is never evidence of uniqueness. Reopen a changed selection after a conflict, host restart or reconnection. Disable the Area or revoke the connection to stop access.
-
-## Storage and compatibility
-
-There is no component database or data migration. Files 1.2.0 remains the compatible version for Aides 0.8.0. Review the new capabilities before upgrading. Host selections and pins never authorize a device location. Source files remain on their original device after removal. Keep an independent backup before reorganizing files. Rebind after changing scope. Leave an incompatible version disabled and use the last trusted compatible build. Only the signed official catalog supports production installs.
-
-## Development
+### Local checks
 
 Use Node.js 24.12 or later. The local checkout below matches both workflow pins. Use a disposable debug workspace and synthetic data for installation tests. Keep release authorization separate.
 
@@ -45,26 +148,19 @@ node "$AIDES_COMPONENT_CLI" package component dist
 node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
 ~~~
 
-## Organize safely
-
-Choose an output folder separately to create folders or copies. A move requires the source move grant, even for an in-place rename. Select the same folder for both roles to rename files there. Files never requests overwrite or delete. A copy needs read access. Originals stay in place unless a move is explicitly approved.
-
-Try “Prefix my selected text files with Week-, number them from 007 and show conflicts before renaming.” The local Agent calls rename with the ordered selection, prefix, suffix and starting number. Set the start to zero to keep the original stems. Positive starts from 1 to 9999 produce at least three digits. Extensions stay intact. Only a fully ready preview returns proposals for a separate move approval. Check the per-item preview and approve only the ready subset after verifying the host and both paths. A batch accepts 1–32 rows and up to 256 MiB of copied data. Case-insensitive collisions and swaps block moves. Across volumes, create a separate copy and retain the source.
-
-Only an ok row in the receipt confirms success. On interruption use the approval UUID in the same device, entry and binding to check the receipt. Check both folders independently before proposing anything new. Never retry the whole batch automatically. Removing the component leaves approved changes in place. Preserve source backups separately.
-
-## Native View and Widget
-
-Open **Files** on the same connection as the Skill and select **Organize files**. The table can filter and sort the current 50 items. Change the offset and reload for additional pages. Select a file for a native preview. With a folder grant, check the host and both folder names manually. If needed, inspect excluded hard links in separate 50-name pages. Use the next offset from the folder check while more links remain. These diagnostics require list permission on a folder.
-
-To bring a single copy to the Mac running the View, grant **list**, **read** and **transfer** for the source on the workspace host. Choose one **Source file**, click **Save a copy on this Mac…** and choose an unused destination in the native save dialog. This action uses the existing workspace connection. It does not use the host output folder. The original stays on the host. A saved copy remains on this Mac after revocation or removal. If interrupted, check the destination and reconnect before selecting the source again. If the dialog is unavailable, check both Aides versions and the source grants.
-
-Open **Check duplicates or rename a batch** and select up to 32 files in order. Check at least two for duplicates or preview a rename with a prefix, suffix and starting number. Renaming requires move and output creation rights. Use at most 180 UTF-8 bytes for both affixes together. After a conflict, edit the rule or selection and preview again. Another action or a form change clears the preview. Review the exact proposals and approve them only if correct. Use the single-file and paired controls for individual names or copies. The approval shows the actual source and destination paths. Confirm them there. No file content loads automatically.
-
-Use a separate Pinned file metadata connection with **Choose file** and only List files. Bind the Pinned file widget to that connection. The widget displays the selected name, size and media type. Re-select a changed file and save the widget again. The host rejects folder grants even when only one file is visible. Rebind old folder pins to an individual file after upgrading. The widget receives no path, handle, digest or content.
-
 Run the native renderer offline with a synthetic fixture. For the widget use component/widgets/pinned.json. For the metadata preview use component/views/locations.json with test/fixtures/locations.json. The live Locations browser and copy approvals require an authorized debug host. Check both en and zh-Hans with normal, empty, denied and error states.
 
 ~~~sh
 "$AIDES_DESKTOP" --component-preview "$PWD/component/views/organizer.json" --fixture "$PWD/test/fixtures/preview.json" --state normal --component-language en
 ~~~
+
+## Contributing
+
+Follow the [contribution guide](CONTRIBUTING.md) and
+[development checklist](AGENTS.md). Include a synthetic regression case and update the
+[changelog](CHANGELOG.md) for behavior changes. GitHub Releases document
+official versions. Production installations use only the signed Aides catalog.
+
+## License
+
+[MIT](LICENSE). Retain the copyright and permission notice in copies.
