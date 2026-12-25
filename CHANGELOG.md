@@ -1,5 +1,7 @@
 # Changelog
 
+The 1.0.0 and 1.1.0 entries document development milestones. The signed catalog first lists Files at 1.2.0.
+
 ## Unreleased
 
 ### Added
