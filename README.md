@@ -147,9 +147,7 @@ Device files have no automatic content reads, Chat, widget or background actions
 
 ### Local checks
 
-Use Node.js 24.12 or later. The signed release uses the workflow pin below. To check this development version,
-set AIDES_COMPONENT_CLI to a reviewed checkout supporting chatSummary v1 instead.
-The earlier workflow pin rejects the new declaration. Use a disposable debug workspace and synthetic data for installation tests. Keep release authorization separate.
+Use Node.js 24.12 or later and the [pinned component tools](.github/workflows/check.yml) with `chatSummary` v1 support. Use a disposable debug workspace and synthetic data for installation tests. Keep release authorization separate.
 
 ~~~sh
 git clone https://github.com/Aides-Project/components.git .aides-tools
