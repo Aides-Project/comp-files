@@ -21,7 +21,7 @@ source and destination before any changes.
 
 1. Install **Files** from the signed official catalog in Aides and add it to
    an Area. Keep a separate backup before reorganizing files.
-2. Enable **Selected files**. Choose a file or folder on the workspace host
+2. Enable **Selected files on the workspace host** (formerly **Selected files**). Choose a file or folder on the workspace host
    and allow listing. A single file selection gives no access to its siblings.
 3. Bind the **Files** view to the connection and open it. Grant read access
    to preview a file. To use Chat, bind **Organize selected files** to the
@@ -86,7 +86,7 @@ selection after a conflict, host restart or reconnection.
 
 ## Requirements
 
-Files 1.2.0 requires Aides 0.8.0 or later with host file v1. Chat organization
+The signed Files 1.2.0 release requires Aides 0.8.0 or later with host file v1. Chat organization
 requires a local model. No separate service account is required. Leave an
 incompatible build disabled and use the last compatible version offered by
 the signed catalog.
@@ -110,9 +110,27 @@ changes. Revoking access also leaves saved copies in place.
 
 ## Development
 
+### Chat previews in Files 1.4.0
+
+This development version requires Aides 0.8.3 or later with file v1,
+Apple v1 and chatSummary v1. In a local Chat, select **Organize selected
+files** and ask “Preview moving Agenda.txt to Week-001.txt and Minutes.txt
+to Week-002.txt. Stop before making changes.” Check each original filename,
+proposed name and status against its row. A folder creation has no original
+file. A missing source never establishes a match.
+
+To compare two selected files, ask “Compare Agenda.txt and Minutes.txt byte
+by byte.” The result shows whether their bytes match. For line differences
+open **Files** and choose **Show text changes** with separate read access.
+The temporary tables use only an authorized result from the current turn
+on the initiating device. They contain no paths, handles or file contents.
+Open **Files** through the same connection to review changes. Recheck the
+selection after an edit, conflict, revocation or expiry. Changes still
+require explicit approval. Device operations stay in **File locations**.
+
 ### File locations preview
 
-The 1.3.0 development build adds **File locations** and requires Aides 0.8.1
+The 1.3.0 development milestone introduced **File locations** and required Aides 0.8.1
 with host file v1 and Apple v1. Review the new capabilities before upgrading.
 A host selection or widget pin grants no device access. Use an isolated
 debug host to test the following workflow.
@@ -129,12 +147,14 @@ Device files have no automatic content reads, Chat, widget or background actions
 
 ### Local checks
 
-Use Node.js 24.12 or later. The local checkout below matches both workflow pins. Use a disposable debug workspace and synthetic data for installation tests. Keep release authorization separate.
+Use Node.js 24.12 or later. The signed release uses the workflow pin below. To check this development version,
+set AIDES_COMPONENT_CLI to a reviewed checkout supporting chatSummary v1 instead.
+The earlier workflow pin rejects the new declaration. Use a disposable debug workspace and synthetic data for installation tests. Keep release authorization separate.
 
 ~~~sh
 git clone https://github.com/Aides-Project/components.git .aides-tools
 git -C .aides-tools checkout --detach "$(awk -F@ '/uses: Aides-Project/{print $2}' .github/workflows/check.yml)"
-export AIDES_COMPONENT_CLI="$PWD/.aides-tools/cli/index.mts"
+export AIDES_COMPONENT_CLI="${AIDES_COMPONENT_CLI:-$PWD/.aides-tools/cli/index.mts}"
 for check in inspect validate locales test
 do
   node "$AIDES_COMPONENT_CLI" "$check" component || exit 1

@@ -14,6 +14,14 @@ Describe partial coverage. Filter by the requested literal name, extension or by
 Use exact basenames relative to the chosen source. The host skips symbolic and hard
 links and subdirectories. Do not count skipped entries as unique or duplicate.
 
+For a chat summary use only the authorized plan or compare result from this
+turn. The host supplies the read-only card. Never invent a missing name, row,
+match or status. Keep file contents, handles, paths and private details out
+of fallback text and other tools. Opening the card never approves a change.
+If it has expired or an original changed, drop the proposal and ask the user
+to reselect and verify the files. Do not refresh it automatically. Leave
+text previews and actions on a selected Mac to their dedicated views.
+
 For duplicate checks collect same-size candidates across the selected pages.
 Ask for read access only for the candidates. Run duplicates({handles}) on 2–32
 distinct files. Only verified rows with the same group in that one response
@@ -23,7 +31,9 @@ limit leaves the whole size group unverified under the 256 MiB read budget.
 Never combine group numbers across responses. For more than 32 peers, explain
 partial coverage and ask before comparing smaller sets. With explicit consent,
 use digest and compare(handle, other) across sets on matching size and hash.
-Only equal=true proves that pair. Never remove, consolidate or move duplicates
+Only equal=true proves that pair. Check source and otherName against the
+selected pair when returned. A false result says the bytes differ without
+specifying where. Stop on any name mismatch. Never remove, consolidate or move duplicates
 automatically. If denied or revoked, discard handles and pending results.
 Request fresh selection and start again.
 
@@ -50,7 +60,10 @@ from files and current handles. No output grant means stop before planning.
    {directory,name,folder:true}. Only for an explicitly requested move or rename
    use move and rows {handle,directory,name}. Moving also requires separate source
    move permission. Use at most 32 rows per batch and 256 MiB of copies per plan.
-3. Map each zero-based index back to its source. Report every conflict, invalid,
+3. Match each zero-based index and proposed name against the input. Check
+   each returned source against the original selection. A new folder has
+   no source. If a file cannot be verified, stop before requesting approval.
+   Report every conflict, invalid,
    denied or limit row. For copyOnly offer a separate copy across volumes and
    retain the source. Never overwrite, remove or work around conflicts. Present
    the exact ready subset and re-plan it alone. Submit that identical items array

@@ -317,6 +317,16 @@
         "properties": {
           "equal": {
             "type": "boolean"
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "otherName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
           }
         },
         "required": [
@@ -512,6 +522,11 @@
                     "limit",
                     "copyOnly"
                   ]
+                },
+                "source": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
                 }
               },
               "required": [

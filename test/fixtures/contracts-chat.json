@@ -1,0 +1,71 @@
+[
+  {
+    "connector": "files", "operation": "plan", "caller": "agent",
+    "input": {"action":"move","items":[
+      {"handle":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","directory":"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd","name":"Week-001.txt"},
+      {"handle":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","directory":"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd","name":"Week-002.txt"}
+    ]},
+    "output": {"items":[
+      {"index":0,"source":"Agenda.txt","name":"Week-001.txt","status":"ready"},
+      {"index":1,"source":"纪要.txt","name":"Week-002.txt","status":"conflict"}
+    ]},
+    "expect": "accept"
+  },
+  {
+    "connector": "files", "operation": "compare", "caller": "agent",
+    "input": {"handle":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","other":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"},
+    "output": {"source":"Agenda.txt","otherName":"纪要.txt","equal":false},
+    "expect": "accept"
+  },
+  {
+    "connector": "files", "operation": "compare", "caller": "agent",
+    "input": {"handle":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","other":"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"},
+    "output": {"source":"Agenda.txt","otherName":"Agenda-copy.txt","equal":true},
+    "expect": "accept"
+  },
+  {
+    "connector": "files", "operation": "plan", "caller": "agent",
+    "input": {"action":"create","items":[{"directory":"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd","name":"Week","folder":true}]},
+    "output": {"items":[{"index":0,"name":"Week","status":"ready"}]},
+    "expect": "accept"
+  },
+  {
+    "connector": "files", "operation": "plan", "caller": "agent",
+    "input": {"action":"move","items":[{"handle":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","directory":"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd","name":"Week-001.txt"}]},
+    "output": {"items":[{"index":0,"name":"Week-001.txt","status":"denied"}]},
+    "expect": "accept"
+  },
+  {
+    "connector": "files", "operation": "plan", "caller": "agent",
+    "input": {"action":"move","items":[{"handle":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","directory":"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd","name":"Week-001.txt"}]},
+    "output": {"items":[{"index":0,"source":"Agenda.txt","name":"Week-001.txt","status":"ready","handle":"forged"}]},
+    "expect": "deny"
+  },
+  {
+    "connector": "files", "operation": "plan", "caller": "agent",
+    "input": {"action":"move","items":[]},
+    "expect": "deny"
+  },
+  {
+    "connector": "files", "operation": "compare", "caller": "agent",
+    "input": {"handle":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","other":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"},
+    "output": {"equal":true,"path":"private/fixture.txt"},
+    "expect": "deny"
+  },
+  {
+    "connector": "files", "operation": "compare", "caller": "agent",
+    "input": {"handle":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","other":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"},
+    "output": {"source":"Agenda.txt","otherName":"纪要.txt"},
+    "expect": "deny"
+  },
+  {
+    "connector": "files", "operation": "compare", "caller": "widget",
+    "input": {"handle":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","other":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"},
+    "expect": "deny"
+  },
+  {
+    "connector": "files", "operation": "compare", "caller": "agent",
+    "input": {"handle":"Agenda.txt","other":"纪要.txt"},
+    "expect": "deny"
+  }
+]

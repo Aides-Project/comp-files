@@ -3,7 +3,7 @@
   "component.description": "Browse authorized locations, preview files on a selected Mac and organize files on the workspace host.",
   "view.organizer.name": "Files",
   "widget.pinned.name": "Pinned file",
-  "connector.files.name": "Selected files",
+  "connector.files.name": "Selected files on the workspace host",
   "connector.pins.name": "Pinned file metadata",
   "skill.organize.name": "Organize selected files",
   "ui.filter": "Filter this page",
@@ -16,7 +16,7 @@
   "column.index": "Index from 0",
   "column.equal": "Identical bytes",
   "files.access": "Inspect selected files and review proposed changes",
-  "files.empty": "No files on this page. Check the selection or reset the offset.",
+  "files.empty": "No files to show. Check your selection and access, or reset the offset.",
   "files.error": "Check host availability, access, format and size. Reload changed files. Check the receipt before retrying.",
   "source.files": "Selected files",
   "files.host": "Connection",
@@ -101,5 +101,11 @@
   "locations.preview": "Preview on the selected Mac",
   "locations.open": "Open on the selected Mac",
   "locations.read": "Read a file for an approved copy",
-  "locations.create": "Save a new copy"
+  "locations.create": "Save a new copy",
+  "ui.status.ready": "Ready for review",
+  "ui.status.invalid": "Invalid request",
+  "ui.status.denied": "Access denied",
+  "ui.status.conflict": "Conflict",
+  "ui.status.limit": "Limit exceeded",
+  "ui.status.copyOnly": "Copy only"
 }

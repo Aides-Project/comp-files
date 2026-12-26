@@ -2,15 +2,17 @@
 
 The 1.0.0 and 1.1.0 entries document development milestones. The signed catalog first lists Files at 1.2.0.
 
-## Unreleased
+## 1.4.0
 
 ### Added
 
-- The planned 1.3.0 build adds the File locations view in English and Simplified Chinese. Choose a separate Mac location for local files, iCloud Drive, mounted volumes or synced folders.
+- Files 1.4.0 previews proposed names, per-file conflicts and byte comparisons in local Chat. The English and Simplified Chinese tables open Files when the same connection is available.
+- The 1.3.0 milestone adds the File locations view in English and Simplified Chinese. Choose a separate Mac location for local files, iCloud Drive, mounted volumes or synced folders.
 - Request Finder, Quick Look, Open, download and verified copy actions from the native Locations browser.
 
 ### Upgrade
 
+- The 1.4.0 development build needs Aides 0.8.3 and chatSummary v1. Chat previews expire and grant no new access. Reselect changed files and review each change before approval.
 - Grant Mac access separately. The host organizer, manual save, local Skill and pinned widget keep their existing scopes. No files need migration.
 
 ## 1.2.0

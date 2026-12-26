@@ -3,7 +3,7 @@
   "component.description": "浏览已授权的位置，在所选 Mac 上预览文件，并整理工作区主机上的文件。",
   "view.organizer.name": "文件",
   "widget.pinned.name": "置顶文件",
-  "connector.files.name": "所选文件",
+  "connector.files.name": "工作区主机上的所选文件",
   "connector.pins.name": "置顶文件信息",
   "skill.organize.name": "整理所选文件",
   "ui.filter": "筛选本页",
@@ -16,7 +16,7 @@
   "column.index": "序号（从 0 开始）",
   "column.equal": "内容逐字节相同",
   "files.access": "查看所选文件并复核变更提案",
-  "files.empty": "本页没有文件。请检查选择或将偏移量重置为零。",
+  "files.empty": "没有可显示的文件。请检查所选文件和访问权限，或将偏移量重置为零。",
   "files.error": "请检查主机连接、权限、文件格式和大小。文件有变时重新加载，重试前核对回执。",
   "source.files": "所选文件",
   "files.host": "连接",
@@ -101,5 +101,11 @@
   "locations.preview": "在所选 Mac 上快速查看",
   "locations.open": "在所选 Mac 上打开",
   "locations.read": "为已批准的副本读取文件",
-  "locations.create": "另存新副本"
+  "locations.create": "另存新副本",
+  "ui.status.ready": "可提交复核",
+  "ui.status.invalid": "名称或操作无效",
+  "ui.status.denied": "未获授权",
+  "ui.status.conflict": "文件冲突",
+  "ui.status.limit": "超出限制",
+  "ui.status.copyOnly": "只能另存副本"
 }

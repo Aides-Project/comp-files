@@ -8,7 +8,7 @@ import fixtures from './fixtures/contracts-device.json' with {type:'json'}
 const operation = id => connector.operations.find(op => op.id === id)
 
 test('Device grants never expand the host Skill or single-file pin', () => {
-  assert.equal(manifest.minAidesVersion, '0.8.1')
+  assert.equal(manifest.minAidesVersion, '0.8.3')
   assert.deepEqual(manifest.connectors.map(c => c.id), ['files', 'pins', 'device'])
   assert.deepEqual(manifest.skills.map(s => s.requires), [['connector:files']])
   assert.deepEqual(manifest.widgets.map(w => w.requires), [['connector:pins']])

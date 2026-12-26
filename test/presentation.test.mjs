@@ -51,7 +51,11 @@ test('Each write has an identical bounded plan, relative targets and a per-row r
     for(const item of a.input.items)assert.equal(item.directory,'$data.files.directory')
     for(const id of [a.id,plan.id]){
       const result=layout.find(n=>n.type==='result'&&n.action===id)
-      assert.deepEqual(result.fields.slice(0,3),['index','name','status'])
+      if(id===plan.id){
+        const fields=a.operation==='folder'?['index','name','status']:['index','source','name','status']
+        assert.deepEqual(result.fields,fields)
+        assert.equal(result.itemsKey,'items')
+      }else assert.deepEqual(result.fields.slice(0,3),['index','name','status'])
     }
   }
 })
