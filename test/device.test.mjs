@@ -2,13 +2,13 @@ import assert from 'node:assert/strict'
 import {execFileSync} from 'node:child_process'
 import {test} from 'node:test'
 import manifest from '../component/component.json' with {type:'json'}
-import connector from '../component/connector/device.json' with {type:'json'}
+import connector from '../component/connectors/device.json' with {type:'json'}
 import fixtures from './fixtures/contracts-device.json' with {type:'json'}
 
 const operation = id => connector.operations.find(op => op.id === id)
 
 test('Device grants never expand the host Skill or single-file pin', () => {
-  assert.equal(manifest.minAidesVersion, '0.8.3')
+  assert.equal(manifest.minAidesVersion, '0.8.6')
   assert.deepEqual(manifest.connectors.map(c => c.id), ['files', 'pins', 'device'])
   assert.deepEqual(manifest.skills.map(s => s.requires), [['connector:files']])
   assert.deepEqual(manifest.widgets.map(w => w.requires), [['connector:pins']])

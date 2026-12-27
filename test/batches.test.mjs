@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import c from '../component/connector/files.json' with {type:'json'}
+import c from '../component/connectors/files.json' with {type:'json'}
 
 const op=id=>c.operations.find(o=>o.id===id)
 test('Only copies, empty folders and moves can change files',()=>{

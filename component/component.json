@@ -3,7 +3,7 @@
   "id": "files",
   "name": "Files",
   "version": "1.4.0",
-  "minAidesVersion": "0.8.3",
+  "minAidesVersion": "0.8.6",
   "description": "Browse authorized locations, preview files on a selected Mac and organize files on the workspace host.",
   "license": "MIT",
   "keywords": [
@@ -28,17 +28,17 @@
     {
       "id": "files",
       "name": "Selected files",
-      "entry": "connector/files.json"
+      "entry": "connectors/files.json"
     },
     {
       "id": "pins",
       "name": "Pinned file metadata",
-      "entry": "connector/pins.json"
+      "entry": "connectors/pins.json"
     },
     {
       "id": "device",
       "name": "Files on a Mac",
-      "entry": "connector/device.json"
+      "entry": "connectors/device.json"
     }
   ],
   "skills": [

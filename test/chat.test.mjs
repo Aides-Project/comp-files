@@ -4,7 +4,7 @@ import {spawnSync} from 'node:child_process'
 import {cpSync,mkdtempSync,rmSync,writeFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {tmpdir} from 'node:os'
-import files from '../component/connector/files.json' with {type:'json'}
+import files from '../component/connectors/files.json' with {type:'json'}
 import organizer from '../component/views/organizer.json' with {type:'json'}
 import locations from '../component/views/locations.json' with {type:'json'}
 import pin from '../component/widgets/pinned.json' with {type:'json'}

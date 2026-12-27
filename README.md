@@ -112,7 +112,7 @@ changes. Revoking access also leaves saved copies in place.
 
 ### Chat previews in Files 1.4.0
 
-This development version requires Aides 0.8.3 or later with file v1,
+The current source uses `component/connectors/` and requires Aides 0.8.6 or later with file v1,
 Apple v1 and chatSummary v1. In a local Chat, select **Organize selected
 files** and ask “Preview moving Agenda.txt to Week-001.txt and Minutes.txt
 to Week-002.txt. Stop before making changes.” Check each original filename,
@@ -147,7 +147,7 @@ Device files have no automatic content reads, Chat, widget or background actions
 
 ### Local checks
 
-Use Node.js 24.12 or later and the [pinned component tools](.github/workflows/check.yml) with `chatSummary` v1 support. Use a disposable debug workspace and synthetic data for installation tests. Keep release authorization separate.
+Use Node.js 24.12 or later. The [pinned component tools](.github/workflows/check.yml) predate the new connector paths. Until the workflow pin is updated, set `AIDES_COMPONENT_CLI` to the absolute path of a local CLI with support for `connectors/` and `chatSummary` v1. Use a disposable debug workspace and synthetic data for installation tests. Keep release authorization separate.
 
 ~~~sh
 git clone https://github.com/Aides-Project/components.git .aides-tools

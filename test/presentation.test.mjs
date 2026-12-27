@@ -8,7 +8,7 @@ import en from '../component/locales/en.json' with {type:'json'}
 import zh from '../component/locales/zh-Hans.json' with {type:'json'}
 import page from '../component/views/organizer.json' with {type:'json'}
 import widget from '../component/widgets/pinned.json' with {type:'json'}
-import pin from '../component/connector/pins.json' with {type:'json'}
+import pin from '../component/connectors/pins.json' with {type:'json'}
 import manifest from '../component/component.json' with {type:'json'}
 
 test('Automatic loads list metadata only. The pin is on a separate widget-only connection',()=>{

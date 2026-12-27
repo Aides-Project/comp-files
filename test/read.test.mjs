@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {execFileSync} from 'node:child_process'
-import c from '../component/connector/files.json' with {type:'json'}
+import c from '../component/connectors/files.json' with {type:'json'}
 import cases from './fixtures/contracts.json' with {type:'json'}
 
 test('Only the manual receive operation can request a transfer',()=>{
