@@ -75,6 +75,7 @@ test('CLI blocks forged card fields and borrowed View and device access',t=>{
   const result=inspect(true)
   assert.deepEqual(result.chatPages,['views/organizer.json'])
   assert.equal(result.hostRequirements.chatSummary,1)
+  assert.equal(result.hostRequirements.widgetPresentation,1)
   for(const changes of [
     {fields:['items.handle']},{fields:['items.directory']},{fields:['items.path']},
     {operation:'preview',fields:['name']},{operation:'receive',fields:['transfer']},

@@ -2,6 +2,11 @@
 
 The 1.0.0 and 1.1.0 entries document development milestones. The signed catalog first lists Files at 1.2.0.
 
+## Unreleased
+
+- Preview one pinned file in three widget sizes with sample metadata in English and Simplified Chinese. The default size is medium. This source requires Aides 0.8.6 or later and keeps the existing single-file grant.
+- 置顶文件小组件新增小、中、大三档中英文示例预览，默认中号。需要 Aides 0.8.6 或更高版本，沿用原有的单文件授权。
+
 ## 1.4.0
 
 ### Added

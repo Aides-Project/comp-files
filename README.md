@@ -110,6 +110,17 @@ changes. Revoking access also leaves saved copies in place.
 
 ## Development
 
+### Pinned file widget (unreleased)
+
+In **Edit widgets**, choose **Pinned file**. The small preview shows a
+sample filename and size. Medium (the default) and large also show the
+media type. Previewing never reads a file. On the dashboard, the widget
+uses the separate listing grant for one file on the workspace host.
+
+在「编辑小组件」中选择「置顶文件」。小号预览显示示例文件名和大小，
+默认的中号和大号还会显示媒体类型。预览不会读取文件。仪表盘上的小组件
+仅通过单独的列举授权显示工作区主机上所选单个文件的信息。
+
 ### Chat previews in Files 1.4.0
 
 The current source uses `component/connectors/` and requires Aides 0.8.6 or later with file v1,
@@ -147,7 +158,7 @@ Device files have no automatic content reads, Chat, widget or background actions
 
 ### Local checks
 
-Use Node.js 24.12 or later. The [pinned component tools](.github/workflows/check.yml) predate the new connector paths. Until the workflow pin is updated, set `AIDES_COMPONENT_CLI` to the absolute path of a local CLI with support for `connectors/` and `chatSummary` v1. Use a disposable debug workspace and synthetic data for installation tests. Keep release authorization separate.
+Use Node.js 24.12 or later. The [pinned component tools](.github/workflows/check.yml) predate the new connector paths. Until the workflow pin is updated, set `AIDES_COMPONENT_CLI` to the absolute path of a local CLI with support for `connectors/`, `chatSummary` v1 and `widgetPresentation` v1. Use a disposable debug workspace and synthetic data for installation tests. Keep release authorization separate.
 
 ~~~sh
 git clone https://github.com/Aides-Project/components.git .aides-tools

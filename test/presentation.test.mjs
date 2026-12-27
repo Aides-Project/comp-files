@@ -32,6 +32,23 @@ test('Automatic loads list metadata only. The pin is on a separate widget-only c
   assert.deepEqual(rows.items.required,widget.layout[0].fields)
   for(const shape of [op.input,op.output,rows.items])assert.equal(shape.additionalProperties,false)
 })
+test('All three sizes preview the same synthetic pin without a file reference',()=>{
+  assert.equal(widget.size,'medium')
+  const {version,variants,sample}=widget.widgetPresentation
+  assert.equal(version,1)
+  assert.deepEqual(variants,{small:{maxRows:1},medium:{maxRows:3},large:{maxRows:6}})
+  for(const [locale,filename] of [[en,'Agenda.pdf'],[zh,'会议议程.pdf']]){
+    const rows=sample.rows.map(row=>{
+      assert.deepEqual(Object.keys(row).sort(),['title','value'])
+      return [row.title,row.value].map(ref=>{
+        assert.match(ref,/^@l10n:/)
+        return locale[ref.slice('@l10n:'.length)]
+      })
+    })
+    assert.deepEqual(rows.slice(0,variants.small.maxRows),[[filename,'428 KB']])
+    assert.deepEqual(rows,[[filename,'428 KB'],[locale['column.mediaType'],'PDF']])
+  }
+})
 test('Each write has an identical bounded plan, relative targets and a per-row result',()=>{
   const controls=nodes=>nodes.flatMap(n=>[n,...controls(n.children??[])])
   const layout=controls(page.layout)

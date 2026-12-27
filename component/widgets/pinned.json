@@ -4,6 +4,27 @@
   "accessibility": "@l10n:widget.access",
   "emptyState": "@l10n:widget.empty",
   "errorState": "@l10n:widget.error",
+  "size": "medium",
+  "widgetPresentation": {
+    "version": 1,
+    "variants": {
+      "small": { "maxRows": 1 },
+      "medium": { "maxRows": 3 },
+      "large": { "maxRows": 6 }
+    },
+    "sample": {
+      "rows": [
+        {
+          "title": "@l10n:widget.pinned.sample.filename",
+          "value": "@l10n:widget.pinned.sample.size"
+        },
+        {
+          "title": "@l10n:column.mediaType",
+          "value": "@l10n:widget.pinned.sample.mediaType"
+        }
+      ]
+    }
+  },
   "dataSources": [
     {
       "id": "pin",
